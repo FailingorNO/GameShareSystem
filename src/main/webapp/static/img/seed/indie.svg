@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071126"/>
+      <stop offset=".55" stop-color="#182c4a"/>
+      <stop offset="1" stop-color="#312843"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe2a0" stop-opacity=".92"/>
+      <stop offset=".4" stop-color="#ffc777" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#ffc777" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="platform" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#283c5e"/>
+      <stop offset="1" stop-color="#0d1830"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13203d"/>
+      <stop offset="1" stop-color="#0a1429"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#night)"/>
+  <g fill="#fff" opacity=".55">
+    <circle cx="104" cy="70" r="1.7"/><circle cx="230" cy="128" r="1.2"/><circle cx="360" cy="62" r="2"/>
+    <circle cx="612" cy="98" r="1.5"/><circle cx="770" cy="58" r="1.8"/><circle cx="1078" cy="94" r="1.6"/>
+    <circle cx="1162" cy="172" r="1.4"/><circle cx="980" cy="44" r="1.2"/>
+  </g>
+  <path d="M0 442 C 160 390 335 445 520 408 C 760 360 960 432 1200 386 L 1200 675 L 0 675Z" fill="#0c1931"/>
+  <path d="M0 498 C 220 460 380 505 600 470 C 820 435 1010 486 1200 456 L 1200 675 L 0 675Z" fill="#081326"/>
+  <!-- station canopy -->
+  <path d="M80 274 L 494 228 L 534 252 L 112 308Z" fill="url(#roof)" stroke="#57749a" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M112 308 L 534 252 L 534 286 L 120 344Z" fill="#0a152b" opacity=".85"/>
+  <g stroke="#8baad0" stroke-opacity=".25" stroke-width="5">
+    <path d="M142 310 V 540"/><path d="M392 278 V 520"/><path d="M484 266 V 510"/>
+  </g>
+  <g stroke="#b5d5ff" stroke-opacity=".16" stroke-width="1.5">
+    <path d="M76 286 L 112 308"/><path d="M142 278 L 160 300"/><path d="M254 262 L 264 286"/><path d="M372 246 L 384 270"/><path d="M482 232 L 494 256"/>
+  </g>
+  <!-- hanging lamps -->
+  <g>
+    <path d="M250 286 V 350" stroke="#8ba4c7" stroke-width="2" opacity=".55"/>
+    <circle cx="250" cy="384" r="110" fill="url(#lamp)" filter="url(#glow)" opacity=".8"/>
+    <path d="M226 350 H274 L 264 368 H236Z" fill="#162744" stroke="#ffd58a" stroke-opacity=".5"/>
+    <ellipse cx="250" cy="369" rx="13" ry="5" fill="#ffe3a5"/>
+  </g>
+  <g>
+    <path d="M700 254 V 320" stroke="#8ba4c7" stroke-width="2" opacity=".4"/>
+    <circle cx="700" cy="362" r="88" fill="url(#lamp)" filter="url(#glow)" opacity=".55"/>
+    <path d="M678 320 H722 L 714 336 H686Z" fill="#162744" stroke="#ffd58a" stroke-opacity=".4"/>
+    <ellipse cx="700" cy="338" rx="12" ry="4" fill="#ffe3a5" opacity=".8"/>
+  </g>
+  <!-- station nameboard and bench -->
+  <g>
+    <rect x="300" y="326" width="184" height="62" rx="5" fill="#10213d" stroke="#7295bf" stroke-opacity=".4"/>
+    <text x="392" y="355" text-anchor="middle" font-family="'Microsoft YaHei',serif" font-size="21" letter-spacing="7" fill="#dbe9ff">旧日车站</text>
+    <text x="392" y="376" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="10" letter-spacing="4" fill="#7fa3ca">OLD STATION · 1998</text>
+  </g>
+  <g transform="translate(300 462)">
+    <rect x="0" y="0" width="170" height="12" rx="4" fill="#775946"/>
+    <rect x="0" y="40" width="170" height="12" rx="4" fill="#775946"/>
+    <rect x="14" y="12" width="9" height="46" fill="#4f3c36"/>
+    <rect x="146" y="12" width="9" height="46" fill="#4f3c36"/>
+    <rect x="0" y="12" width="7" height="68" fill="#3a2e3a"/>
+    <rect x="162" y="12" width="7" height="68" fill="#3a2e3a"/>
+  </g>
+  <!-- foreground platform -->
+  <path d="M0 574 L 1200 518 L 1200 675 L 0 675Z" fill="url(#platform)"/>
+  <path d="M0 574 L 1200 518" stroke="#819ac0" stroke-opacity=".3" stroke-width="3"/>
+  <path d="M0 607 L 1200 549" stroke="#ffd28a" stroke-opacity=".22" stroke-width="7" stroke-dasharray="55 30"/>
+  <!-- traveler with umbrella, silhouette -->
+  <g transform="translate(668 364)">
+    <ellipse cx="72" cy="240" rx="84" ry="16" fill="#030812" opacity=".5"/>
+    <path d="M12 112 C 35 46 128 30 172 103 C 124 86 66 91 12 112Z" fill="#1c2c52" stroke="#7d9fca" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M92 96 V 232" stroke="#a2b8d8" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <path d="M92 96 C 88 84 92 82 95 72" stroke="#a2b8d8" stroke-width="4" fill="none" opacity=".75"/>
+    <circle cx="93" cy="162" r="23" fill="#0b1426"/>
+    <path d="M68 198 C 78 180 108 180 118 198 L 132 276 L 57 276Z" fill="#0a1325"/>
+    <path d="M75 206 L 48 248 L 33 251" stroke="#0a1325" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path d="M112 207 L 132 247" stroke="#0a1325" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M94 186 C 86 198 102 199 94 212 C 87 224 101 226 95 241" stroke="#5b78a4" stroke-width="3" fill="none" opacity=".65"/>
+  </g>
+  <!-- suitcase -->
+  <g transform="translate(757 528)">
+    <rect x="0" y="8" width="62" height="78" rx="10" fill="#4e3540" stroke="#c79d8f" stroke-opacity=".3"/>
+    <path d="M18 8 V -12 H44 V 8" fill="none" stroke="#c79d8f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M12 34 H50 M12 54 H50" stroke="#c79d8f" stroke-opacity=".25" stroke-width="4"/>
+    <circle cx="0" cy="91" r="7" fill="#1d1b2d"/><circle cx="62" cy="91" r="7" fill="#1d1b2d"/>
+  </g>
+  <!-- rain -->
+  <g stroke="#bcd7ff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round">
+    <path d="M560 54 L 540 122"/><path d="M614 122 L 596 184"/><path d="M758 64 L 738 132"/>
+    <path d="M842 134 L 824 204"/><path d="M942 72 L 922 140"/><path d="M1040 130 L 1022 196"/>
+    <path d="M1128 78 L 1108 150"/><path d="M462 96 L 446 150"/><path d="M866 296 L 850 356"/>
+    <path d="M986 342 L 970 402"/><path d="M578 392 L 562 452"/><path d="M1078 432 L 1062 492"/>
+  </g>
+  <!-- text -->
+  <text x="846" y="112" font-family="'Trebuchet MS',sans-serif" font-size="15" letter-spacing="6" fill="#ffd48e">A LETTER TO THE PAST</text>
+  <text x="842" y="194" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-weight="800" font-size="66" fill="#fff">旧日车站</text>
+  <text x="848" y="244" font-family="'Trebuchet MS','Microsoft YaHei',sans-serif" font-size="21" letter-spacing="3" fill="#c6d7ec">一场写给旧时光的情书</text>
+  <rect x="848" y="590" width="276" height="42" rx="21" fill="#0a1429" fill-opacity=".7" stroke="#b7d0ee" stroke-opacity=".24"/>
+  <text x="872" y="617" font-family="'Microsoft YaHei',sans-serif" font-size="14" fill="#e4edfc">独立游戏 · 五个小时的温柔旅程</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1431"/>
+      <stop offset=".5" stop-color="#271858"/>
+      <stop offset="1" stop-color="#0a3650"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff7e9f" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#ff7e9f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4de5db" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#4de5db" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1edff"/>
+      <stop offset=".45" stop-color="#b8a9ff"/>
+      <stop offset="1" stop-color="#5b54dd"/>
+    </linearGradient>
+    <linearGradient id="padEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#0e1438" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="25"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <ellipse cx="260" cy="160" rx="300" ry="230" fill="url(#glow1)" filter="url(#glow)"/>
+  <ellipse cx="960" cy="520" rx="330" ry="250" fill="url(#glow2)" filter="url(#glow)"/>
+  <g opacity=".22" stroke="#b8b6ff" stroke-width="1" fill="none">
+    <path d="M0 530 L 330 440 L 650 520 L 920 420 L 1200 480"/>
+    <path d="M0 590 L 300 505 L 670 580 L 960 480 L 1200 540"/>
+    <path d="M0 650 L 330 560 L 690 640 L 1010 550 L 1200 610"/>
+  </g>
+  <g opacity=".55">
+    <circle cx="102" cy="110" r="2" fill="#fff"/><circle cx="212" cy="62" r="1.5" fill="#fff"/><circle cx="1092" cy="122" r="2.2" fill="#fff"/>
+    <circle cx="1138" cy="262" r="1.5" fill="#fff"/><circle cx="886" cy="68" r="1.6" fill="#fff"/>
+  </g>
+  <g transform="translate(552 166)">
+    <circle cx="88" cy="106" r="74" fill="#ff90aa" opacity=".92"/>
+    <circle cx="80" cy="86" r="34" fill="#20194a" opacity=".58"/>
+    <path d="M30 140 C 48 100 112 100 142 140" fill="none" stroke="#20194a" stroke-opacity=".45" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="270" cy="76" r="62" fill="#7be6d5" opacity=".9"/>
+    <circle cx="262" cy="58" r="28" fill="#132647" opacity=".55"/>
+    <path d="M220 118 C 238 86 286 86 314 122" fill="none" stroke="#132647" stroke-opacity=".45" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="434" cy="136" r="67" fill="#ffd17d" opacity=".92"/>
+    <circle cx="427" cy="118" r="30" fill="#3b2250" opacity=".55"/>
+    <path d="M378 172 C 394 140 456 138 486 172" fill="none" stroke="#3b2250" stroke-opacity=".45" stroke-width="13" stroke-linecap="round"/>
+    <g fill="#fff" opacity=".82" font-family="'Trebuchet MS',sans-serif" font-size="14" text-anchor="middle">
+      <text x="88" y="222">SUPPORT</text><text x="270" y="200">DAMAGE</text><text x="434" y="238">FLEX</text>
+    </g>
+  </g>
+  <g transform="translate(360 360) rotate(-8 240 120)">
+    <ellipse cx="244" cy="125" rx="230" ry="106" fill="url(#pad)" stroke="url(#padEdge)" stroke-width="4"/>
+    <ellipse cx="244" cy="115" rx="218" ry="93" fill="#9c8bf1" opacity=".4"/>
+    <rect x="72" y="76" width="86" height="30" rx="8" fill="#292455" opacity=".78"/>
+    <circle cx="176" cy="92" r="23" fill="#292455" opacity=".8"/>
+    <path d="M166 92 H186 M176 82 V102" stroke="#ddd4ff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="313" cy="70" r="13" fill="#ff7e9f"/><circle cx="348" cy="96" r="13" fill="#66eadb"/>
+    <circle cx="281" cy="96" r="13" fill="#ffd17d"/><circle cx="315" cy="122" r="13" fill="#d7cbff"/>
+    <rect x="188" y="145" width="112" height="10" rx="5" fill="#292455" opacity=".5"/>
+    <circle cx="244" cy="150" r="14" fill="#292455" opacity=".65"/>
+    <rect x="54" y="40" width="34" height="72" rx="17" fill="#7768e8" opacity=".72"/>
+    <rect x="398" y="90" width="34" height="72" rx="17" fill="#7768e8" opacity=".72"/>
+  </g>
+  <g fill="none" stroke-linecap="round" opacity=".7">
+    <path d="M300 330 C 256 293 228 250 226 206" stroke="#ffb2c8" stroke-width="4"/>
+    <path d="M326 318 C 290 287 270 248 267 214" stroke="#ffb2c8" stroke-width="3" opacity=".6"/>
+    <path d="M880 448 C 932 474 984 502 1034 508" stroke="#9bf5ec" stroke-width="4"/>
+    <path d="M856 462 C 902 489 946 514 988 524" stroke="#9bf5ec" stroke-width="3" opacity=".6"/>
+  </g>
+  <text x="64" y="92" font-family="'Trebuchet MS',sans-serif" font-size="17" letter-spacing="7" fill="#ffbbcd">SQUAD UP · WEEKEND NIGHT</text>
+  <text x="61" y="174" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-weight="800" font-size="73" fill="#fff">周末开黑</text>
+  <text x="66" y="226" font-family="'Trebuchet MS','Microsoft YaHei',sans-serif" font-size="24" letter-spacing="4" fill="#a5f3ea">一起上分，也一起开心。</text>
+  <rect x="62" y="592" width="320" height="42" rx="21" fill="#ffffff" fill-opacity=".09" stroke="#ffffff" stroke-opacity=".2"/>
+  <text x="84" y="619" font-family="'Microsoft YaHei',sans-serif" font-size="15" fill="#ece9ff">车队招人 · 主玩辅助 · 不压力队友</text>
+  <g fill="#ffffff" opacity=".65">
+    <circle cx="1082" cy="86" r="4"/><circle cx="1108" cy="104" r="2.5"/><circle cx="1126" cy="74" r="2"/>
+  </g>
+</svg>

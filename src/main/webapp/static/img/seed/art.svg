@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d214f"/>
+      <stop offset=".36" stop-color="#5e3a79"/>
+      <stop offset=".66" stop-color="#e07a74"/>
+      <stop offset=".87" stop-color="#ffc27d"/>
+      <stop offset="1" stop-color="#ffe0a3"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".45" r=".5">
+      <stop offset="0" stop-color="#fff8de"/>
+      <stop offset=".36" stop-color="#ffe2a0"/>
+      <stop offset=".7" stop-color="#ffab77" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffab77" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="duneFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c67882"/><stop offset="1" stop-color="#6f4b80"/>
+    </linearGradient>
+    <linearGradient id="duneMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd092"/><stop offset=".55" stop-color="#cb7f7d"/><stop offset="1" stop-color="#624574"/>
+    </linearGradient>
+    <linearGradient id="duneFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#704c79"/><stop offset="1" stop-color="#1e234b"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff0ba"/><stop offset=".5" stop-color="#ff9e72"/><stop offset="1" stop-color="#ff7d9d"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="756" cy="331" r="270" fill="url(#sun)" filter="url(#glow)" opacity=".9"/>
+  <circle cx="756" cy="322" r="112" fill="#fff3d6" opacity=".88"/>
+  <circle cx="756" cy="322" r="128" fill="none" stroke="#fff3d6" stroke-opacity=".25" stroke-width="2"/>
+  <g fill="#fff" opacity=".45">
+    <circle cx="116" cy="62" r="1.6"/><circle cx="228" cy="122" r="1.2"/><circle cx="380" cy="54" r="1.8"/><circle cx="500" cy="138" r="1.3"/>
+    <circle cx="920" cy="54" r="1.5"/><circle cx="1058" cy="104" r="2"/><circle cx="1140" cy="46" r="1.2"/>
+  </g>
+  <!-- clouds / wind loops -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M74 166 C 176 122 232 184 328 148 C 371 132 405 146 424 166" stroke="#f7c0c7" stroke-width="4" opacity=".36"/>
+    <path d="M862 180 C 962 122 1060 194 1176 142" stroke="#ffe0c0" stroke-width="5" opacity=".32"/>
+    <path d="M452 218 C 520 180 586 202 636 178" stroke="#ffcfbf" stroke-width="3" opacity=".35"/>
+  </g>
+  <!-- far mountains -->
+  <path d="M0 392 C 86 350 188 314 288 356 C 376 394 450 342 552 364 C 664 388 770 368 894 382 C 1004 396 1090 358 1200 342 L 1200 675 L 0 675Z" fill="url(#duneFar)" opacity=".72"/>
+  <path d="M0 444 C 150 410 248 432 388 400 C 548 364 680 444 840 418 C 1002 392 1100 428 1200 402 L 1200 675 L 0 675Z" fill="url(#duneMid)"/>
+  <!-- sand ridges -->
+  <g fill="none" stroke="#ffe6bd" stroke-opacity=".28" stroke-width="2">
+    <path d="M0 474 C 166 438 276 456 418 428 C 570 398 706 472 862 444 C 1016 416 1112 452 1200 430"/>
+    <path d="M0 506 C 194 462 300 492 468 456 C 626 422 754 494 930 468 C 1052 450 1134 468 1200 456"/>
+  </g>
+  <!-- second traveler small far -->
+  <g transform="translate(866 386)" opacity=".8">
+    <ellipse cx="22" cy="103" rx="29" ry="5" fill="#3b2d5b" opacity=".35"/>
+    <circle cx="22" cy="28" r="13" fill="#291f4a"/>
+    <path d="M6 44 C 15 34 31 34 39 46 L 49 96 L -4 96Z" fill="#291f4a"/>
+    <path d="M10 44 C -20 34 -34 70 -4 74 C -17 60 -3 53 9 57Z" fill="url(#scarf)" opacity=".88"/>
+  </g>
+  <!-- main traveler -->
+  <g transform="translate(508 352)">
+    <ellipse cx="84" cy="254" rx="88" ry="14" fill="#2c224d" opacity=".36"/>
+    <path d="M27 88 C 35 8 114 -14 161 57 C 188 96 178 185 166 252 L 43 264 C 23 198 18 142 27 88Z" fill="#24204b"/>
+    <path d="M56 82 C 52 134 58 194 74 250" fill="none" stroke="#5e5488" stroke-width="17" opacity=".5" stroke-linecap="round"/>
+    <path d="M115 84 C 114 143 124 198 132 246" fill="none" stroke="#6d5d98" stroke-width="14" opacity=".42" stroke-linecap="round"/>
+    <circle cx="101" cy="62" r="42" fill="#211c43"/>
+    <path d="M62 66 C 72 24 112 12 144 36 C 125 36 86 55 62 78Z" fill="#4c3d73"/>
+    <path d="M39 112 C 12 122 -4 155 9 180 C 29 166 46 152 64 149" fill="none" stroke="#26204b" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M146 108 C 171 139 180 185 166 220" fill="none" stroke="#26204b" stroke-width="23" stroke-linecap="round"/>
+    <path d="M70 254 L 62 292" stroke="#191936" stroke-width="22" stroke-linecap="round"/>
+    <path d="M143 250 L 150 292" stroke="#191936" stroke-width="22" stroke-linecap="round"/>
+    <!-- flowing scarf -->
+    <path d="M104 80 C 156 38 229 94 292 56 C 348 22 405 56 456 24 C 426 76 362 62 310 94 C 246 132 166 82 119 114Z" fill="url(#scarf)"/>
+    <path d="M112 92 C 164 66 224 112 286 80 C 342 50 390 70 428 52" fill="none" stroke="#fff4cd" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    <path d="M190 74 C 176 48 148 40 124 46" fill="none" stroke="#ffc08a" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+    <!-- little glow symbol -->
+    <path d="M100 104 L 107 121 L 124 127 L 107 134 L 100 151 L 93 134 L 76 127 L 93 121Z" fill="#ffeca9" opacity=".86" filter="url(#soft)"/>
+  </g>
+  <!-- foreground dunes -->
+  <path d="M0 556 C 156 512 332 550 504 512 C 706 468 858 554 1044 518 C 1116 504 1168 512 1200 502 L 1200 675 L 0 675Z" fill="url(#duneFront)"/>
+  <path d="M0 595 C 162 550 328 600 502 558 C 690 512 858 600 1038 562 C 1112 546 1168 550 1200 546 L 1200 675 L 0 675Z" fill="#181d42"/>
+  <g fill="none" stroke="#f7c18e" stroke-opacity=".24" stroke-width="2">
+    <path d="M0 600 C 160 556 322 606 500 564 C 684 520 856 602 1038 568"/>
+    <path d="M0 622 C 170 582 320 628 510 588 C 704 548 864 624 1044 590"/>
+  </g>
+  <!-- birds -->
+  <g fill="none" stroke="#2c2752" stroke-width="3" stroke-linecap="round" opacity=".7">
+    <path d="M1010 220 Q 1022 208 1034 220 Q 1046 208 1058 220"/>
+    <path d="M1072 190 Q 1081 180 1090 190 Q 1099 180 1108 190"/>
+    <path d="M948 250 Q 956 242 964 250 Q 972 242 980 250" opacity=".6"/>
+  </g>
+  <!-- text -->
+  <g transform="translate(64 74)">
+    <text font-family="'Trebuchet MS',sans-serif" font-size="15" letter-spacing="6" fill="#ffd6c7">FAN ART · JOURNEY TO THE HORIZON</text>
+    <text y="78" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-weight="800" font-size="69" fill="#fff9ed">如果风也有形状</text>
+    <text y="128" font-family="'Microsoft YaHei',sans-serif" font-size="21" fill="#ffe4d7">《风之旅人》同人插画 · 把相遇画成一条流动的光</text>
+  </g>
+  <g transform="translate(64 596)">
+    <rect width="228" height="42" rx="21" fill="#181b40" fill-opacity=".62" stroke="#ffe5ce" stroke-opacity=".24"/>
+    <text x="21" y="27" font-family="'Microsoft YaHei',sans-serif" font-size="14" fill="#fff0e2">同人创作 · 插画 / 壁纸</text>
+  </g>
+  <g transform="translate(1080 570)">
+    <circle cx="25" cy="25" r="25" fill="#24204b" fill-opacity=".7" stroke="#ffe5ce" stroke-opacity=".2"/>
+    <text x="25" y="21" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8" letter-spacing="2" fill="#ffdfca">ART</text>
+    <text x="25" y="34" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="12" font-weight="700" fill="#fff">2026</text>
+  </g>
+</svg>

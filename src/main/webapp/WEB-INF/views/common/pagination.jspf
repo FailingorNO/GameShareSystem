@@ -1,0 +1,33 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:if test="${not empty pageResult && pageResult.totalPages > 1}">
+    <nav class="pagination" aria-label="分页导航">
+        <c:if test="${pageResult.hasPrev}">
+            <a class="page-btn page-arrow" href="${fn:escapeXml(pageHrefPrefix)}${pageResult.prevPage}">← 上一页</a>
+        </c:if>
+        <div class="page-numbers">
+            <c:set var="startP" value="${pageResult.page - 2 < 1 ? 1 : pageResult.page - 2}"/>
+            <c:set var="endP" value="${pageResult.page + 2 > pageResult.totalPages ? pageResult.totalPages : pageResult.page + 2}"/>
+            <c:if test="${startP > 1}">
+                <a class="page-btn" href="${fn:escapeXml(pageHrefPrefix)}1">1</a>
+                <c:if test="${startP > 2}"><span class="page-gap">…</span></c:if>
+            </c:if>
+            <c:forEach begin="${startP}" end="${endP}" var="p">
+                <c:choose>
+                    <c:when test="${p == pageResult.page}">
+                        <span class="page-btn active" aria-current="page">${p}</span>
+                    </c:when>
+                    <c:otherwise>
+                        <a class="page-btn" href="${fn:escapeXml(pageHrefPrefix)}${p}">${p}</a>
+                    </c:otherwise>
+                </c:choose>
+            </c:forEach>
+            <c:if test="${endP < pageResult.totalPages}">
+                <c:if test="${endP < pageResult.totalPages - 1}"><span class="page-gap">…</span></c:if>
+                <a class="page-btn" href="${fn:escapeXml(pageHrefPrefix)}${pageResult.totalPages}">${pageResult.totalPages}</a>
+            </c:if>
+        </div>
+        <c:if test="${pageResult.hasNext}">
+            <a class="page-btn page-arrow" href="${fn:escapeXml(pageHrefPrefix)}${pageResult.nextPage}">下一页 →</a>
+        </c:if>
+    </nav>
+</c:if>

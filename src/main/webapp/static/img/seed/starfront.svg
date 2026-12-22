@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b24"/>
+      <stop offset=".48" stop-color="#221a57"/>
+      <stop offset="1" stop-color="#0a3f5e"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#302065"/>
+      <stop offset="1" stop-color="#090d22"/>
+    </linearGradient>
+    <radialGradient id="planet" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff3d4"/>
+      <stop offset=".3" stop-color="#ffb777"/>
+      <stop offset=".7" stop-color="#b14f9d"/>
+      <stop offset="1" stop-color="#38205e"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#9a85ff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#9a85ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#57f5e3" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#57f5e3" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#57f5e3" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="868" cy="228" r="280" fill="url(#halo)" opacity=".7"/>
+  <circle cx="868" cy="226" r="138" fill="url(#planet)"/>
+  <path d="M730 226 C 770 160 940 150 1020 208 C 962 252 810 278 730 226Z" fill="none" stroke="#ffd7b3" stroke-width="7" opacity=".5" transform="rotate(-18 868 226)"/>
+  <path d="M736 248 C 805 284 949 262 1008 206" fill="none" stroke="#673a95" stroke-width="12" opacity=".42" transform="rotate(-18 868 226)"/>
+  <g fill="#fff">
+    <circle cx="88" cy="92" r="2.2" opacity=".8"/><circle cx="182" cy="162" r="1.7" opacity=".65"/>
+    <circle cx="306" cy="72" r="2.5" opacity=".85"/><circle cx="425" cy="150" r="1.5" opacity=".7"/>
+    <circle cx="558" cy="84" r="2" opacity=".65"/><circle cx="641" cy="196" r="1.7" opacity=".7"/>
+    <circle cx="1120" cy="80" r="2.3" opacity=".75"/><circle cx="1094" cy="318" r="1.8" opacity=".6"/>
+    <circle cx="978" cy="112" r="1.7" opacity=".5"/><circle cx="52" cy="300" r="1.7" opacity=".6"/>
+    <circle cx="232" cy="290" r="1.2" opacity=".55"/><circle cx="500" cy="280" r="1.3" opacity=".45"/>
+    <circle cx="742" cy="60" r="1.8" opacity=".55"/><circle cx="1152" cy="192" r="1.3" opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#8cf7ea" stroke-width="1.2" opacity=".28">
+    <path d="M64 204 L 188 160 L 302 238 L 430 190 L 552 250"/>
+    <circle cx="64" cy="204" r="4"/><circle cx="188" cy="160" r="4"/><circle cx="302" cy="238" r="4"/>
+    <circle cx="430" cy="190" r="4"/><circle cx="552" cy="250" r="4"/>
+  </g>
+  <path d="M0 520 C 140 440 250 488 382 448 C 500 410 582 476 708 452 C 866 420 986 454 1200 396 L 1200 675 L 0 675Z" fill="#111437"/>
+  <path d="M0 565 C 160 510 300 544 454 504 C 642 456 820 540 1200 458 L 1200 675 L 0 675Z" fill="url(#ground)"/>
+  <path d="M0 600 C 270 560 414 600 610 550 C 771 510 928 576 1200 536 L 1200 675 L 0 675Z" fill="#090d22"/>
+  <path d="M528 468 L 566 278 L 598 278 L 636 468Z" fill="url(#beam)" opacity=".75"/>
+  <ellipse cx="582" cy="469" rx="86" ry="17" fill="#44e5db" opacity=".25" filter="url(#soft)"/>
+  <path d="M558 470 C 556 420 566 374 582 338 C 600 380 610 430 604 470Z" fill="#0a0e20"/>
+  <circle cx="582" cy="314" r="27" fill="#090d1e"/>
+  <path d="M558 318 C 566 298 590 294 608 309 C 598 318 574 326 558 322Z" fill="#40519a"/>
+  <path d="M561 447 L 543 486 L 571 466 L 589 497 L 597 452Z" fill="#090d1e"/>
+  <path d="M343 500 C 390 458 438 460 478 486 L 464 530 L 326 535Z" fill="#181e4d"/>
+  <path d="M468 518 C 520 455 570 482 612 502 L 604 542 L 452 548Z" fill="#1d295b"/>
+  <g opacity=".75" fill="#b7a8ff">
+    <circle cx="366" cy="526" r="3"/><circle cx="402" cy="540" r="2"/><circle cx="524" cy="526" r="2.5"/>
+    <circle cx="636" cy="538" r="2"/><circle cx="704" cy="508" r="2.5"/><circle cx="770" cy="542" r="2"/>
+  </g>
+  <g text-anchor="start">
+    <text x="66" y="112" font-family="'Trebuchet MS','Microsoft YaHei',sans-serif" font-size="17" letter-spacing="7" fill="#9e96ff">OPEN WORLD · EXPLORATION GUIDE</text>
+    <text x="62" y="198" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="78" font-weight="800" fill="#ffffff">星海边境</text>
+    <text x="68" y="244" font-family="'Trebuchet MS',sans-serif" font-size="22" letter-spacing="9" fill="#98f2ea">STARFRONT · BEGINNER'S ROUTE</text>
+  </g>
+  <rect x="64" y="594" width="250" height="38" rx="19" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+  <text x="86" y="619" font-family="'Microsoft YaHei',sans-serif" font-size="15" fill="#e9e7ff">开荒两周 · 实测路线整理</text>
+</svg>

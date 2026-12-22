@@ -1,0 +1,83 @@
+<%@ page pageEncoding="UTF-8" %>
+</main>
+
+<footer class="site-footer">
+    <div class="shell footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="${ctx}/home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2.4" opacity=".55"/>
+                        <path d="M9 28c7-7 23-12 34-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M24 9l3.4 8.4L36 20l-7 5.8L30.8 36 24 31.2 17.2 36 19 25.8 12 20l8.6-2.6L24 9z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>星游社</strong>
+                    <small>GAMESHARE</small>
+                </span>
+            </a>
+            <p>游戏社区交流系统 —— 把每一场热爱写下来，把每一位同频的玩家聚在一起。</p>
+            <div class="footer-tech">
+                <span>JDK 11</span><span>Tomcat 9</span><span>MySQL 8.0</span><span>MVC</span>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>探索社区</h4>
+            <a href="${ctx}/posts">社区广场</a>
+            <a href="${ctx}/posts?sort=hot">热门讨论</a>
+            <a href="${ctx}/posts?category=1">攻略心得</a>
+            <a href="${ctx}/posts?category=3">开黑交友</a>
+        </div>
+        <div class="footer-col">
+            <h4>我的星游社</h4>
+            <c:choose>
+                <c:when test="${not empty loginUser}">
+                    <a href="${ctx}/user">个人主页</a>
+                    <a href="${ctx}/my/posts">我的帖子</a>
+                    <a href="${ctx}/favorites">我的收藏</a>
+                    <a href="${ctx}/wardrobe">我的装扮</a>
+                    <a href="${ctx}/user/settings">资料与安全</a>
+                </c:when>
+                <c:otherwise>
+                    <a href="${ctx}/login">登录账号</a>
+                    <a href="${ctx}/register">注册新成员</a>
+                    <a href="${ctx}/posts">先逛逛社区</a>
+                </c:otherwise>
+            </c:choose>
+        </div>
+        <div class="footer-col">
+            <h4>积分与规则</h4>
+            <a href="${ctx}/points">积分规则与流水</a>
+            <a href="${ctx}/mall">装扮积分商城</a>
+            <a href="${ctx}/mall/orders">兑换订单记录</a>
+            <c:if test="${loginUser.admin}">
+                <a href="${ctx}/admin">审核工作台</a>
+                <a href="${ctx}/admin/notices">平台通知</a>
+            </c:if>
+        </div>
+    </div>
+    <div class="shell footer-bottom">
+        <span>© ${currentYear} 星游社 · 游戏社区交流系统（GameShare）</span>
+        <span class="footer-motto">友善交流 · 理性讨论 · 快乐游戏</span>
+    </div>
+</footer>
+
+<nav class="mobile-dock" aria-label="移动端快捷导航">
+    <a class="${activeNav == 'home' ? 'active' : ''}" href="${ctx}/home"><span>⌂</span>首页</a>
+    <a class="${activeNav == 'community' ? 'active' : ''}" href="${ctx}/posts"><span>◈</span>社区</a>
+    <a class="dock-publish" href="${ctx}/post/new" aria-label="发布帖子"><span>＋</span></a>
+    <a class="${activeNav == 'mall' ? 'active' : ''}" href="${ctx}/mall"><span>✦</span>商城</a>
+    <c:choose>
+        <c:when test="${not empty loginUser}">
+            <a class="${activeNav == 'notifications' ? 'active' : ''}" href="${ctx}/notifications"><span>◉</span>通知<c:if test="${unreadNotificationCount > 0}"><i>${unreadNotificationCount}</i></c:if></a>
+        </c:when>
+        <c:otherwise>
+            <a class="${activeNav == 'login' ? 'active' : ''}" href="${ctx}/login"><span>◉</span>登录</a>
+        </c:otherwise>
+    </c:choose>
+</nav>
+
+<script src="${ctx}/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151b30"/>
+      <stop offset=".55" stop-color="#221d3d"/>
+      <stop offset="1" stop-color="#102e3e"/>
+    </linearGradient>
+    <linearGradient id="keycap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f1ff"/>
+      <stop offset="1" stop-color="#b9b4dc"/>
+    </linearGradient>
+    <linearGradient id="keycapAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7a7ff"/>
+      <stop offset="1" stop-color="#7764f2"/>
+    </linearGradient>
+    <linearGradient id="keycapMint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8f6e8"/>
+      <stop offset="1" stop-color="#3fb9b1"/>
+    </linearGradient>
+    <linearGradient id="keycapAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdfae"/>
+      <stop offset="1" stop-color="#d9914d"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy=".3" r=".7">
+      <stop offset="0" stop-color="#ffce8e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffce8e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#040711" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <ellipse cx="870" cy="80" rx="340" ry="260" fill="url(#light)"/>
+  <g transform="translate(486 86) rotate(-6 300 300)" filter="url(#shadow)">
+    <rect x="0" y="0" width="618" height="438" rx="28" fill="#20243b" stroke="#808eaf" stroke-opacity=".28" stroke-width="3"/>
+    <rect x="22" y="22" width="574" height="378" rx="16" fill="#181c31"/>
+    <g>
+      <!-- row 1 -->
+      <g fill="url(#keycap)">
+        <rect x="42" y="44" width="51" height="51" rx="10"/><rect x="100" y="44" width="51" height="51" rx="10"/><rect x="158" y="44" width="51" height="51" rx="10"/><rect x="216" y="44" width="51" height="51" rx="10"/><rect x="274" y="44" width="51" height="51" rx="10"/><rect x="332" y="44" width="51" height="51" rx="10"/><rect x="390" y="44" width="51" height="51" rx="10"/><rect x="448" y="44" width="51" height="51" rx="10"/>
+      </g>
+      <rect x="506" y="44" width="51" height="51" rx="10" fill="url(#keycapAccent)"/>
+      <!-- row 2 -->
+      <g fill="url(#keycap)">
+        <rect x="42" y="103" width="51" height="51" rx="10"/><rect x="100" y="103" width="51" height="51" rx="10"/><rect x="158" y="103" width="51" height="51" rx="10"/><rect x="216" y="103" width="51" height="51" rx="10"/><rect x="274" y="103" width="51" height="51" rx="10"/><rect x="332" y="103" width="51" height="51" rx="10"/><rect x="390" y="103" width="51" height="51" rx="10"/><rect x="448" y="103" width="51" height="51" rx="10"/><rect x="506" y="103" width="51" height="51" rx="10" fill="url(#keycapMint)"/>
+      </g>
+      <!-- row 3 -->
+      <g fill="url(#keycap)">
+        <rect x="42" y="162" width="51" height="51" rx="10"/><rect x="100" y="162" width="51" height="51" rx="10"/><rect x="158" y="162" width="51" height="51" rx="10"/><rect x="216" y="162" width="51" height="51" rx="10"/><rect x="274" y="162" width="51" height="51" rx="10"/><rect x="332" y="162" width="51" height="51" rx="10"/><rect x="390" y="162" width="51" height="51" rx="10"/><rect x="448" y="162" width="51" height="51" rx="10"/><rect x="506" y="162" width="51" height="51" rx="10"/>
+      </g>
+      <!-- row 4 -->
+      <g fill="url(#keycap)">
+        <rect x="42" y="221" width="51" height="51" rx="10"/><rect x="100" y="221" width="51" height="51" rx="10"/><rect x="158" y="221" width="51" height="51" rx="10"/><rect x="216" y="221" width="51" height="51" rx="10"/><rect x="274" y="221" width="51" height="51" rx="10"/><rect x="332" y="221" width="51" height="51" rx="10"/><rect x="390" y="221" width="51" height="51" rx="10"/><rect x="448" y="221" width="51" height="51" rx="10"/>
+      </g>
+      <rect x="506" y="221" width="51" height="51" rx="10" fill="url(#keycapAmber)"/>
+      <!-- row 5 -->
+      <g fill="url(#keycap)">
+        <rect x="42" y="280" width="74" height="51" rx="10"/><rect x="123" y="280" width="51" height="51" rx="10"/><rect x="181" y="280" width="51" height="51" rx="10"/><rect x="239" y="280" width="51" height="51" rx="10"/><rect x="297" y="280" width="51" height="51" rx="10"/><rect x="355" y="280" width="51" height="51" rx="10"/><rect x="413" y="280" width="144" height="51" rx="10" fill="url(#keycapAccent)"/>
+      </g>
+      <!-- row 6 -->
+      <g fill="url(#keycap)">
+        <rect x="42" y="339" width="66" height="43" rx="9"/><rect x="115" y="339" width="66" height="43" rx="9"/><rect x="188" y="339" width="232" height="43" rx="9"/><rect x="427" y="339" width="60" height="43" rx="9"/>
+      </g>
+      <rect x="494" y="339" width="63" height="43" rx="9" fill="url(#keycapMint)"/>
+    </g>
+    <!-- little labels -->
+    <g font-family="'Trebuchet MS',sans-serif" font-size="13" font-weight="700" fill="#3c3f5b" text-anchor="middle">
+      <text x="67" y="76">Q</text><text x="125" y="76">W</text><text x="183" y="76">E</text><text x="241" y="76">R</text><text x="299" y="76">T</text><text x="357" y="76">Y</text>
+      <text x="67" y="135">A</text><text x="125" y="135">S</text><text x="183" y="135">D</text><text x="241" y="135">F</text><text x="299" y="135">G</text><text x="357" y="135">H</text>
+      <text x="67" y="194">Z</text><text x="125" y="194">X</text><text x="183" y="194">C</text><text x="241" y="194">V</text><text x="299" y="194">B</text><text x="357" y="194">N</text>
+    </g>
+    <text x="485" y="76" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="13" font-weight="700" fill="#fff">ESC</text>
+    <text x="531" y="135" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="13" font-weight="700" fill="#123f3b">TAB</text>
+    <text x="531" y="253" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="13" font-weight="700" fill="#4d2e16">ENT</text>
+    <text x="532" y="366" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="13" font-weight="700" fill="#123f3b">SHIFT</text>
+    <text x="485" y="366" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="12" font-weight="700" fill="#fff">SPACE</text>
+  </g>
+  <!-- right info panel -->
+  <g transform="translate(932 100)">
+    <rect width="208" height="270" rx="20" fill="#0b1428" fill-opacity=".66" stroke="#fff" stroke-opacity=".13"/>
+    <text x="21" y="38" font-family="'Trebuchet MS',sans-serif" font-size="11" letter-spacing="3" fill="#a99dff">COLOR PALETTE</text>
+    <g>
+      <circle cx="42" cy="82" r="20" fill="#7c6cff"/><circle cx="94" cy="82" r="20" fill="#59ddd1"/><circle cx="146" cy="82" r="20" fill="#ffc266"/>
+      <circle cx="42" cy="172" r="20" fill="#f3f0ff"/><circle cx="94" cy="172" r="20" fill="#ff85a4"/><circle cx="146" cy="172" r="20" fill="#1e243b" stroke="#fff" stroke-opacity=".2"/>
+    </g>
+    <text x="21" y="226" font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#f0edff">灰白 + 雾紫 + 暖橙</text>
+    <text x="21" y="247" font-family="'Microsoft YaHei',sans-serif" font-size="11" fill="#91a0bb">低饱和打底，小面积点亮</text>
+  </g>
+  <g transform="translate(930 414)">
+    <rect width="208" height="153" rx="20" fill="#0b1428" fill-opacity=".66" stroke="#fff" stroke-opacity=".13"/>
+    <text x="21" y="36" font-family="'Trebuchet MS',sans-serif" font-size="11" letter-spacing="3" fill="#ffd08a">BUDGET BREAKDOWN</text>
+    <g font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#c7d1e4">
+      <text x="21" y="68">毛毡桌垫</text><text x="187" y="68" text-anchor="end" fill="#fff">¥ 49</text>
+      <text x="21" y="93">屏幕挂灯</text><text x="187" y="93" text-anchor="end" fill="#fff">¥ 129</text>
+      <text x="21" y="118">暖色灯带</text><text x="187" y="118" text-anchor="end" fill="#fff">¥ 39</text>
+      <text x="21" y="139">二手洞洞板</text><text x="187" y="139" text-anchor="end" fill="#fff">¥ 45</text>
+    </g>
+  </g>
+  <text x="64" y="80" font-family="'Trebuchet MS',sans-serif" font-size="15" letter-spacing="6" fill="#a69cff">DETAILS MAKE THE VIBE</text>
+  <text x="61" y="153" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-weight="800" font-size="52" fill="#fff">小预算，也有好氛围</text>
+  <text x="64" y="192" font-family="'Microsoft YaHei',sans-serif" font-size="17" fill="#c6d2e6">改造细节 · 配色与预算清单</text>
+  <rect x="64" y="600" width="178" height="35" rx="17.5" fill="#0d1327" fill-opacity=".7" stroke="#fff" stroke-opacity=".18"/>
+  <text x="84" y="623" font-family="'Microsoft YaHei',sans-serif" font-size="14" fill="#e8e5fa">桌面改造 · 02 / 细节</text>
+</svg>

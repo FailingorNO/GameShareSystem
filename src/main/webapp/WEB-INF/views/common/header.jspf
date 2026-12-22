@@ -1,0 +1,148 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="星游社 GameShare —— 分享攻略、寻找队友、记录热爱的游戏社区交流系统">
+    <title><c:out value="${empty pageTitle ? '星游社' : pageTitle}"/> · 星游社</title>
+    <link rel="stylesheet" href="${ctx}/static/css/app.css">
+</head>
+<body class="site-body">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-header" id="siteHeader">
+    <div class="shell header-inner">
+        <a class="brand" href="${ctx}/home" aria-label="星游社首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2.4" opacity=".55"/>
+                    <path d="M9 28c7-7 23-12 34-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M24 9l3.4 8.4L36 20l-7 5.8L30.8 36 24 31.2 17.2 36 19 25.8 12 20l8.6-2.6L24 9z" fill="currentColor"/>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>星游社</strong>
+                <small>GAMESHARE</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+            <a class="nav-link ${activeNav == 'home' ? 'active' : ''}" href="${ctx}/home">首页</a>
+            <a class="nav-link ${activeNav == 'community' ? 'active' : ''}" href="${ctx}/posts">社区</a>
+            <a class="nav-link ${activeNav == 'mall' ? 'active' : ''}" href="${ctx}/mall">积分商城</a>
+            <c:if test="${not empty loginUser}">
+                <a class="nav-link ${activeNav == 'notifications' ? 'active' : ''}" href="${ctx}/notifications">
+                    通知
+                    <c:if test="${unreadNotificationCount > 0}">
+                        <span class="nav-badge">${unreadNotificationCount}</span>
+                    </c:if>
+                </a>
+            </c:if>
+            <c:if test="${loginUser.admin}">
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a class="nav-link nav-admin ${activeNav == 'admin' ? 'active' : ''}" href="${ctx}/admin">
+                    审核中心
+                    <c:if test="${pendingModerationCount > 0}">
+                        <span class="nav-badge nav-badge-amber">${pendingModerationCount}</span>
+                    </c:if>
+                </a>
+                <a class="nav-link nav-admin ${activeNav == 'admin-users' ? 'active' : ''}" href="${ctx}/admin/users">用户管理</a>
+            </c:if>
+        </nav>
+
+        <div class="header-actions">
+            <c:choose>
+                <c:when test="${not empty loginUser}">
+                    <a class="points-chip" href="${ctx}/points" title="我的积分与积分明细">
+                        <span class="points-star">✦</span>
+                        <span class="points-num">${loginUser.points}</span>
+                        <span class="points-label">积分</span>
+                    </a>
+                    <a class="btn btn-primary btn-sm header-publish" href="${ctx}/post/new">
+                        <span class="btn-plus">＋</span> 发布帖子
+                    </a>
+                    <details class="user-pop">
+                        <summary class="user-pop-trigger">
+                            <c:choose>
+                                <c:when test="${not empty loginUser.avatarUrl}">
+                                    <img class="avatar avatar-sm" src="${ctx}${loginUser.avatarUrl}" alt="">
+                                </c:when>
+                                <c:otherwise>
+                                    <span class="avatar avatar-sm ${loginUser.avatarTone}" aria-hidden="true">${loginUser.initial}</span>
+                                </c:otherwise>
+                            </c:choose>
+                            <span class="user-pop-name"><c:out value="${loginUser.nickname}"/></span>
+                            <span class="user-pop-chevron" aria-hidden="true">▾</span>
+                        </summary>
+                        <div class="user-pop-panel">
+                            <div class="user-pop-head">
+                                <c:choose>
+                                    <c:when test="${not empty loginUser.avatarUrl}">
+                                        <img class="avatar avatar-md" src="${ctx}${loginUser.avatarUrl}" alt="">
+                                    </c:when>
+                                    <c:otherwise>
+                                        <span class="avatar avatar-md ${loginUser.avatarTone}" aria-hidden="true">${loginUser.initial}</span>
+                                    </c:otherwise>
+                                </c:choose>
+                                <div>
+                                    <div class="user-pop-head-name">
+                                        <c:out value="${loginUser.nickname}"/>
+                                        <c:if test="${not empty loginUser.equippedTitle}">
+                                            <span class="deco-title deco-${loginUser.equippedTitleStyle}">${loginUser.equippedTitleIcon} <c:out value="${loginUser.equippedTitle}"/></span>
+                                        </c:if>
+                                    </div>
+                                    <div class="user-pop-head-meta">@<c:out value="${loginUser.username}"/> · ${loginUser.admin ? '管理员' : loginUser.levelLabel}</div>
+                                </div>
+                            </div>
+                            <div class="user-pop-links">
+                                <a href="${ctx}/user">个人主页 <span>↗</span></a>
+                                <a href="${ctx}/my/posts">我的帖子 <span>›</span></a>
+                                <a href="${ctx}/favorites">我的收藏 <span>›</span></a>
+                                <a href="${ctx}/wardrobe">我的装扮 <span>›</span></a>
+                                <a href="${ctx}/points">积分明细 <span>›</span></a>
+                                <a href="${ctx}/user/settings">资料与安全 <span>›</span></a>
+                            </div>
+                            <c:if test="${loginUser.admin}">
+                                <div class="user-pop-admin">
+                                    <a href="${ctx}/admin">审核工作台</a>
+                                    <a href="${ctx}/admin/notices">发送系统通知</a>
+                                </div>
+                            </c:if>
+                            <form action="${ctx}/logout" method="post" class="user-pop-logout">
+                                <input type="hidden" name="_csrf" value="${fn:escapeXml(csrfToken)}">
+                                <button type="submit">退出登录</button>
+                            </form>
+                        </div>
+                    </details>
+                </c:when>
+                <c:otherwise>
+                    <a class="btn btn-ghost btn-sm" href="${ctx}/login">登录</a>
+                    <a class="btn btn-primary btn-sm" href="${ctx}/register">加入社区</a>
+                </c:otherwise>
+            </c:choose>
+            <button class="menu-toggle js-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="flash-stack" aria-live="polite">
+    <c:if test="${not empty flashSuccess}">
+        <div class="toast toast-success" role="status">
+            <span class="toast-icon">✓</span>
+            <div class="toast-text"><c:out value="${flashSuccess}"/></div>
+            <button type="button" class="toast-close" aria-label="关闭提示">×</button>
+        </div>
+    </c:if>
+    <c:if test="${not empty flashError}">
+        <div class="toast toast-error" role="alert">
+            <span class="toast-icon">!</span>
+            <div class="toast-text"><c:out value="${flashError}"/></div>
+            <button type="button" class="toast-close" aria-label="关闭提示">×</button>
+        </div>
+    </c:if>
+</div>
+
+<main id="main-content" class="site-main">

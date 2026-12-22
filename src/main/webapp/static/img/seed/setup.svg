@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111a31"/>
+      <stop offset="1" stop-color="#1a1730"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e7e82"/>
+      <stop offset="1" stop-color="#4f464f"/>
+    </linearGradient>
+    <radialGradient id="monitorGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4ae3df" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#4ae3df" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffb96d" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffb96d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#231a57"/>
+      <stop offset=".55" stop-color="#284e83"/>
+      <stop offset="1" stop-color="#1b8e9a"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#wall)"/>
+  <ellipse cx="670" cy="340" rx="360" ry="240" fill="url(#monitorGlow)" filter="url(#glow)"/>
+  <ellipse cx="1000" cy="456" rx="190" ry="150" fill="url(#lampGlow)" filter="url(#glow)"/>
+  <!-- wall panels -->
+  <g stroke="#fff" stroke-opacity=".045" stroke-width="1">
+    <path d="M0 118 H 470"/><path d="M810 118 H 1200"/><path d="M0 238 H 1200"/><path d="M0 358 H 1200"/>
+    <path d="M160 0 V 118"/><path d="M380 0 V 118"/><path d="M880 0 V 118"/><path d="M1080 0 V 118"/>
+  </g>
+  <!-- pegboard -->
+  <g transform="translate(858 138)">
+    <rect x="0" y="0" width="266" height="212" rx="13" fill="#242b43" stroke="#8c9cba" stroke-opacity=".23"/>
+    <g fill="#0d1428" opacity=".55">
+      <circle cx="24" cy="24" r="3"/><circle cx="68" cy="24" r="3"/><circle cx="112" cy="24" r="3"/><circle cx="156" cy="24" r="3"/><circle cx="200" cy="24" r="3"/><circle cx="244" cy="24" r="3"/>
+      <circle cx="24" cy="68" r="3"/><circle cx="68" cy="68" r="3"/><circle cx="112" cy="68" r="3"/><circle cx="156" cy="68" r="3"/><circle cx="200" cy="68" r="3"/><circle cx="244" cy="68" r="3"/>
+      <circle cx="24" cy="112" r="3"/><circle cx="68" cy="112" r="3"/><circle cx="112" cy="112" r="3"/><circle cx="156" cy="112" r="3"/><circle cx="200" cy="112" r="3"/><circle cx="244" cy="112" r="3"/>
+    </g>
+    <!-- headphones -->
+    <path d="M48 92 C 46 34 126 30 128 92" fill="none" stroke="#a8b7d5" stroke-width="9" stroke-linecap="round"/>
+    <rect x="32" y="82" width="25" height="43" rx="10" fill="#6676a3"/><rect x="119" y="82" width="25" height="43" rx="10" fill="#6676a3"/>
+    <rect x="18" y="124" width="55" height="15" rx="7" fill="#c49268" opacity=".82"/>
+    <!-- cards / badges -->
+    <rect x="166" y="44" width="72" height="98" rx="6" fill="#f1d7b5" transform="rotate(7 166 44)"/>
+    <rect x="177" y="58" width="50" height="32" rx="3" fill="#6e8dc3" transform="rotate(7 177 58)"/>
+    <circle cx="202" cy="116" r="13" fill="#e9a05f" transform="rotate(7 202 116)"/>
+    <rect x="168" y="158" width="72" height="28" rx="9" fill="#313854"/>
+    <!-- plant -->
+    <path d="M42 198 C 38 166 54 148 68 136 C 62 166 68 178 62 198Z" fill="#5ea88d"/>
+    <path d="M69 198 C 70 160 94 148 112 140 C 102 166 94 180 82 198Z" fill="#73c4a3"/>
+  </g>
+  <!-- desk lamp -->
+  <g transform="translate(1058 384)">
+    <ellipse cx="5" cy="204" rx="55" ry="13" fill="#090e1c" opacity=".45"/>
+    <rect x="-28" y="188" width="62" height="15" rx="7" fill="#464c63"/>
+    <path d="M4 188 L -16 76 L 28 20" fill="none" stroke="#777d96" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-16" cy="76" r="8" fill="#b3b7c8"/>
+    <path d="M12 8 L 74 38 L 44 78 L -6 40Z" fill="#565d79" stroke="#aab4d0" stroke-opacity=".35"/>
+    <ellipse cx="44" cy="47" rx="14" ry="10" fill="#ffe0a5" transform="rotate(28 44 47)"/>
+  </g>
+  <!-- desk -->
+  <path d="M0 514 L 1200 480 L 1200 675 L 0 675Z" fill="url(#desk)"/>
+  <path d="M0 514 L 1200 480" stroke="#e2c9b6" stroke-opacity=".38" stroke-width="4"/>
+  <path d="M0 525 L 1200 491" stroke="#0a0e1e" stroke-opacity=".25" stroke-width="12"/>
+  <!-- felt mat -->
+  <path d="M306 548 L 884 523 L 966 622 L 260 650Z" fill="#4a536f" opacity=".8"/>
+  <path d="M330 562 L 870 540 L 926 606 L 300 629Z" fill="none" stroke="#b3bed8" stroke-opacity=".18" stroke-width="2" stroke-dasharray="9 7"/>
+  <!-- monitor -->
+  <g transform="translate(424 216)">
+    <rect x="0" y="0" width="456" height="270" rx="15" fill="#0c1121" stroke="#6f82a9" stroke-opacity=".45" stroke-width="4"/>
+    <rect x="13" y="13" width="430" height="222" rx="6" fill="url(#screen)"/>
+    <circle cx="337" cy="116" r="96" fill="none" stroke="#ab9dff" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="337" cy="116" r="69" fill="none" stroke="#6ef0e2" stroke-opacity=".55" stroke-width="3" stroke-dasharray="8 10"/>
+    <circle cx="337" cy="116" r="42" fill="#ffce81" opacity=".86"/>
+    <path d="M35 190 C 108 130 184 175 262 122 C 316 86 372 112 430 130" fill="none" stroke="#b6f5ee" stroke-opacity=".65" stroke-width="3"/>
+    <path d="M34 65 H 166" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+    <path d="M34 84 H 125" stroke="#fff" stroke-opacity=".24" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#fff" opacity=".5"><circle cx="34" cy="212" r="3"/><circle cx="48" cy="212" r="3"/><circle cx="62" cy="212" r="3"/></g>
+    <rect x="208" y="270" width="40" height="56" fill="#1c253c"/>
+    <path d="M138 337 C 138 320 318 320 318 337 L 339 350 H 117Z" fill="#1e2740" stroke="#7183a7" stroke-opacity=".25"/>
+  </g>
+  <!-- screen light bar -->
+  <rect x="470" y="194" width="364" height="17" rx="8" fill="#202b45" stroke="#a4b4d0" stroke-opacity=".3"/>
+  <ellipse cx="652" cy="216" rx="180" ry="25" fill="#bffbff" opacity=".12" filter="url(#soft)"/>
+  <!-- keyboard -->
+  <g transform="translate(506 564) rotate(-2.5)">
+    <rect width="286" height="55" rx="13" fill="#20243a" stroke="#9ca5c4" stroke-opacity=".25"/>
+    <g fill="#e9e5fa" opacity=".8">
+      <rect x="13" y="11" width="19" height="15" rx="4"/><rect x="36" y="11" width="19" height="15" rx="4"/><rect x="59" y="11" width="19" height="15" rx="4"/><rect x="82" y="11" width="19" height="15" rx="4"/><rect x="105" y="11" width="19" height="15" rx="4"/><rect x="128" y="11" width="19" height="15" rx="4"/><rect x="151" y="11" width="19" height="15" rx="4"/><rect x="174" y="11" width="19" height="15" rx="4"/><rect x="197" y="11" width="19" height="15" rx="4"/><rect x="220" y="11" width="19" height="15" rx="4"/><rect x="243" y="11" width="27" height="15" rx="4" fill="#9a8df4"/>
+      <rect x="24" y="31" width="31" height="14" rx="4" fill="#69d7cb"/><rect x="61" y="31" width="161" height="14" rx="4"/><rect x="228" y="31" width="35" height="14" rx="4"/>
+    </g>
+  </g>
+  <!-- mouse -->
+  <g transform="translate(838 556)">
+    <rect width="57" height="78" rx="27" fill="#262b44" stroke="#a9b1ce" stroke-opacity=".25" transform="rotate(5 28 39)"/>
+    <path d="M28 8 V 35" stroke="#8c95b5" stroke-width="2" transform="rotate(5 28 39)"/>
+  </g>
+  <!-- small plant left -->
+  <g transform="translate(72 464)">
+    <path d="M34 38 C 11 15 13 -10 28 -17 C 37 2 37 15 44 38Z" fill="#63b293"/>
+    <path d="M43 38 C 48 8 65 -13 84 -14 C 77 9 64 26 55 38Z" fill="#88d2b2"/>
+    <path d="M44 39 C 26 32 9 19 2 2 C 21 6 36 18 50 34Z" fill="#4d9b81"/>
+    <path d="M18 38 H 70 L 61 83 H 27Z" fill="#dad0c6"/>
+    <path d="M20 47 H 68" stroke="#a99b90" stroke-width="5" opacity=".6"/>
+  </g>
+  <!-- text card -->
+  <g transform="translate(64 58)">
+    <text font-family="'Trebuchet MS',sans-serif" font-size="15" letter-spacing="6" fill="#a69cff">COZY BATTLE STATION</text>
+    <text y="66" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-weight="800" font-size="51" fill="#fff">百元氛围感电竞角</text>
+    <text y="105" font-family="'Microsoft YaHei',sans-serif" font-size="17" fill="#c6d2e6">先做减法，再添置一点点光。</text>
+  </g>
+  <rect x="64" y="608" width="172" height="35" rx="17.5" fill="#0d1327" fill-opacity=".7" stroke="#fff" stroke-opacity=".18"/>
+  <text x="84" y="631" font-family="'Microsoft YaHei',sans-serif" font-size="14" fill="#e8e5fa">桌面改造 · 01 / 全景</text>
+</svg>

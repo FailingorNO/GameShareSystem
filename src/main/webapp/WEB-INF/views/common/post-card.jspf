@@ -1,0 +1,61 @@
+<%@ page pageEncoding="UTF-8" %>
+<article class="post-card">
+    <a class="post-card-cover ${empty post.coverUrl ? 'cover-fallback'.concat(' cat-').concat(post.category.color) : ''}" href="${ctx}/post?id=${post.id}" aria-label="${fn:escapeXml(post.title)}">
+        <c:choose>
+            <c:when test="${not empty post.coverUrl}">
+                <img src="${ctx}${post.coverUrl}" alt="${fn:escapeXml(post.title)}" loading="lazy">
+            </c:when>
+            <c:otherwise>
+                <span class="cover-orb" aria-hidden="true">${post.category.icon}</span>
+                <span class="cover-word">${post.category.name}</span>
+            </c:otherwise>
+        </c:choose>
+        <span class="post-cat-pill">${post.category.icon} ${post.category.name}</span>
+        <c:if test="${showStatus}">
+            <span class="status-pill status-${fn:toLowerCase(post.status)}">${post.statusLabel}</span>
+        </c:if>
+    </a>
+    <div class="post-card-body">
+        <h3 class="post-card-title">
+            <a href="${ctx}/post?id=${post.id}"><c:out value="${post.title}"/></a>
+        </h3>
+        <p class="post-excerpt"><c:out value="${post.excerpt}"/></p>
+        <c:if test="${not empty post.tags}">
+            <div class="tag-row">
+                <c:forEach var="tag" items="${post.tags}" end="2">
+                    <span class="tag">#<c:out value="${tag}"/></span>
+                </c:forEach>
+            </div>
+        </c:if>
+        <c:if test="${showStatus && post.rejected}">
+            <div class="reject-note">
+                <strong>未通过原因</strong>
+                <span><c:out value="${post.rejectReason}"/></span>
+            </div>
+        </c:if>
+        <div class="post-card-foot">
+            <a class="mini-author" href="${ctx}/user?id=${post.userId}">
+                <c:choose>
+                    <c:when test="${not empty post.author.avatarUrl}">
+                        <img class="avatar avatar-xs" src="${ctx}${post.author.avatarUrl}" alt="">
+                    </c:when>
+                    <c:otherwise>
+                        <span class="avatar avatar-xs ${post.author.avatarTone}" aria-hidden="true">${post.author.initial}</span>
+                    </c:otherwise>
+                </c:choose>
+                <span><c:out value="${post.author.nickname}"/></span>
+            </a>
+            <div class="post-card-stats">
+                <span title="点赞">♥ ${post.likeCount}</span>
+                <span title="评论">✎ ${post.commentCount}</span>
+                <span class="post-time">${gh:fmt(post.createdAt, 'MM-dd')}</span>
+            </div>
+        </div>
+        <c:if test="${showStatus}">
+            <div class="post-card-manage">
+                <a class="text-link" href="${ctx}/post?id=${post.id}">查看详情 →</a>
+                <a class="text-link" href="${ctx}/post/edit?id=${post.id}">编辑帖子</a>
+            </div>
+        </c:if>
+    </div>
+</article>
