@@ -1,8 +1,8 @@
-# 游戏社区交流系统（星游社 · GameShare）
+# 游戏社区交流系统
 
-一个面向玩家交流的 JavaEE 课程/毕业设计级完整 Web 系统：分享攻略、寻找队友、评论互动、积分兑换个性装扮，并由管理员完成帖子审核与评论举报复核。
+一个面向玩家交流的 JavaEE系统：分享攻略、寻找队友、评论互动、积分兑换个性装扮，并由管理员完成帖子审核与评论举报复核。
 
-> 技术栈固定为 **JDK 11 + Tomcat 9 + Maven 3.8.8 + MySQL 8.0**，采用 **Servlet / JSP / JSTL / JDBC** 实现标准 MVC 分层。源码与依赖全部使用 Java EE 的 `javax.*` 命名空间。
+> 技术栈为 **JDK 11 + Tomcat 9 + Maven 3.8.8 + MySQL 8.0**，采用 **Servlet / JSP / JSTL / JDBC** 实现标准 MVC 分层。源码与依赖全部使用 Java EE 的 `javax.*` 命名空间。
 
 ## 目录
 
@@ -21,7 +21,7 @@
 
 ## 项目简介
 
-「星游社」是游戏社区交流系统的产品名称，系统全称为**游戏社区交流系统**。系统支持普通用户与管理员两类身份：
+系统全称为**游戏社区交流系统**。系统支持普通用户与管理员两类身份：
 
 - **普通用户**：注册/登录/注销、修改资料与头像、重置密码、浏览/搜索帖子、发布带图帖子、编辑/删除自己的帖子、点赞/收藏、评论与楼中楼回复、评论点赞/举报、每日签到、积分流水、积分商城兑换、订单记录、佩戴称号与勋章、关注其他玩家、查看系统/互动通知。
 - **管理员**：拥有普通用户的全部功能权限，额外拥有帖子审核、评论举报复核（扣积分 / 封禁评论权限 / 反馈未发现不良言行）、普通用户账号管理（停用/恢复、封禁/解除评论权限）以及平台系统通知群发/定向发送权限。
@@ -62,9 +62,9 @@
 
 | 项目 | 版本/说明 |
 | --- | --- |
-| JDK | 11（本机为 `C:\Users\lenovo\tools\jdk-11.0.33`，Maven `release=11`） |
-| Web 容器 | Apache Tomcat 9.0.124（本机 `C:\Users\lenovo\tools\apache-tomcat-9.0.124`），Servlet 4.0 / JSP 2.3 |
-| 构建工具 | Apache Maven 3.8.8（本机 `C:\Users\lenovo\tools\apache-maven-3.8.8`） |
+| JDK | 11（Maven `release=11`） |
+| Web 容器 | Apache Tomcat 9.0.124（Servlet 4.0 / JSP 2.3 |
+| 构建工具 | Apache Maven 3.8.8 |
 | 数据库 | MySQL 8.0（本机 8.0.13，InnoDB，`utf8mb4_unicode_ci`） |
 | 数据访问 | 原生 JDBC + 自研轻量 `Database` / `Jdbc` 模板，无 ORM |
 | 视图层 | JSP + JSTL 1.2（`javax.servlet.jsp.jstl.*`）+ 自定义 EL 函数，JSP 全部位于 `/WEB-INF/views` 下不可直接访问 |
@@ -147,30 +147,17 @@ flowchart LR
 | 开放重定向 | 登录 `next` 与写操作 `returnUrl` 只接受本站 contextPath 下的相对路径；通知链接仅允许 `/` 开头站内相对地址 |
 | 重复提交/刷分 | 积分流水 `idempotency_key` 唯一键；点赞记录 `active` 保留历史；签到唯一键；管理员处置对评论加行锁并检查待处理举报；所有关键表单操作有确认提示（JS 增强） |
 
-## 演示账号
-
-| 身份 | 用户名 | 密码 | 初始积分 | 说明 |
-| --- | --- | --- | ---: | --- |
-| 管理员 | `admin` | `Admin@123456` | 60 | 可使用全部普通功能及审核、账号管理、平台通知 |
-| 普通用户 | `linxiaoyu` | `User@123456` | 18 | 攻略作者，已拥有并佩戴称号「攻略大师」 |
-| 普通用户 | `chenmo` | `User@123456` | 70 | 开黑车队发起人，已佩戴勋章「派对发起人」 |
-| 普通用户 | `mochi` | `User@123456` | 108 | 同人创作者，已佩戴勋章「初心冒险家」 |
-| 普通用户 | `northwind` | `User@123456` | 136 | 攻略作者 |
-| 普通用户 | `nightowl` | `User@123456` | 123 | 有一篇待审核帖子，以及被举报待复核的评论 |
-| 普通用户 | `ghostplayer` | `User@123456` | 90 | 已停用、评论权限封禁中的演示账号，无法登录 |
-
-> 演示数据还包含：6 篇已通过公开帖子、2 篇待审核帖子、1 篇已驳回帖子、12 条评论、1 条已移除评论、2 条待处理举报（均针对评论 #11）、58 条通知、5 笔兑换订单。重置数据库即可恢复初始演示状态。
 
 ## 本地运行
 
 ### 环境
 
-本机工具目录（可按实际位置修改）：
+工具目录：
 
-- JDK 11：`C:\Users\lenovo\tools\jdk-11.0.33`
-- Maven 3.8.8：`C:\Users\lenovo\tools\apache-maven-3.8.8`
-- Tomcat 9.0.124：`C:\Users\lenovo\tools\apache-tomcat-9.0.124`
-- MySQL 8.0：`C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe`
+- JDK 11
+- Maven 3.8.8
+- Tomcat 9.0.124
+- MySQL 8.0
 
 ### 1. 初始化数据库
 
@@ -267,22 +254,6 @@ python scripts\e2e_test.py
 
 本机实测结果（2026-12-21）：`全部 217 项端到端断言通过。`；验证环境：JDK 11.0.33 + Tomcat 9.0.124 + MySQL 8.0.13，上下文路径 `/GameShareSystem`。最终验收日志保存在 [docs/verification/e2e-test.txt](docs/verification/e2e-test.txt)，构建与单元测试日志见 [docs/verification/build.txt](docs/verification/build.txt)、[docs/verification/unit-tests.txt](docs/verification/unit-tests.txt)。
 
-### 单元测试
-
-`src/test/java` 包含 JUnit Jupiter 测试：`PasswordUtilTest`（随机盐与验证、非法摘要）、`ValidationUtilTest`（用户名/邮箱/密码/标签/转义）、`JspFunctionsTest`（日期与摘要）。离线执行入口会反射调用 `@Test` 方法，8 项全部通过：
-
-```text
-Unit tests: 8 passed, 0 failed
-```
-
-### 手工验收建议
-
-1. 打开首页 → 社区广场，确认 6 篇公开帖子、搜索/分类/排序均可用。
-2. 用 `admin / Admin@123456` 登录：审核中心待办为 2 篇待审核帖子 + 1 条被举报评论（2 条举报）；举报复核中可选择“未发现不良言行”，确认评论保持展示、举报人收到反馈通知。
-3. 用 `linxiaoyu / User@123456` 登录：通知有互动/系统分类；积分中心可签到；商城可看到已拥有「攻略大师」并可在“我的装扮”中卸下/佩戴。
-4. 用 `nightowl / User@123456` 登录：帖子被驳回的通知、评论被举报的记录。
-5. 用新注册账号验证首次登录 +100 积分、发帖审核与商城兑换。
-
 ## 目录结构
 
 ```text
@@ -351,4 +322,4 @@ GameShareSystem/
 
 ---
 
-**系统全称**：游戏社区交流系统（GameShare / 星游社） · **技术栈**：JDK 11 · Tomcat 9 · Maven 3.8.8 · MySQL 8.0 · Servlet/JSP/JSTL/JDBC · MVC
+**系统全称**：游戏社区交流系统 · **技术栈**：JDK 11 · Tomcat 9 · Maven 3.8.8 · MySQL 8.0 · Servlet/JSP/JSTL/JDBC · MVC
