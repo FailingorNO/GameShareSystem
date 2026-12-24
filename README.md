@@ -4,7 +4,7 @@
 
 > 技术栈为 **JDK 11 + Tomcat 9 + Maven 3.8.8 + MySQL 8.0**，采用 **Servlet / JSP / JSTL / JDBC** 实现标准 MVC 分层。源码与依赖全部使用 Java EE 的 `javax.*` 命名空间。
 
-> 课程设计提交的 Word 文档清单见 [docs/提交文件清单.docx](docs/提交文件清单.docx)；需求、设计、测试文档分别放在 `docs/需求`、`docs/设计`、`docs/测试` 下。AI 使用记录见 [AI_LOG.md](AI_LOG.md)。
+> 课程设计提交的 Word 文档位于 `docs/需求`、`docs/设计`、`docs/测试`，以及 `docs/部署说明.docx`、`docs/工程总结报告.docx`、`docs/AI使用日志.docx`；AI 使用记录见 [AI_LOG.md](AI_LOG.md)。
 
 ## 目录
 
@@ -366,11 +366,10 @@ GameShareSystem/
 ├─ README.md
 ├─ AI_LOG.md                       AI 使用记录（开发与复查）
 ├─ docs/
-│  ├─ 提交文件清单.docx             提交文件清单
-│  ├─ 需求/需求规格说明书.docx      简化版需求规格说明书
+│  ├─ 需求/需求规格说明书.docx      需求规格说明书
 │  ├─ 设计/                         架构设计说明书、数据库设计说明书、接口清单
 │  ├─ 测试/                         测试用例集、测试报告、缺陷登记与回归记录
-│  ├─ 部署说明.docx、工程总结报告.docx、答辩提纲.docx、AI使用日志.docx
+│  ├─ 部署说明.docx、工程总结报告.docx、AI使用日志.docx
 │  ├─ database-design.md           完整数据库设计（ER 图 + 字段字典 + 事务/幂等）
 │  └─ verification/                验收日志和 review-check.txt
 ├─ sql/
