@@ -4,6 +4,8 @@
 
 > 技术栈为 **JDK 11 + Tomcat 9 + Maven 3.8.8 + MySQL 8.0**，采用 **Servlet / JSP / JSTL / JDBC** 实现标准 MVC 分层。源码与依赖全部使用 Java EE 的 `javax.*` 命名空间。
 
+> 课程设计提交的 Word 文档清单见 [docs/提交文件清单.docx](docs/提交文件清单.docx)；需求、设计、测试文档分别放在 `docs/需求`、`docs/设计`、`docs/测试` 下。AI 使用记录见 [AI_LOG.md](AI_LOG.md)。
+
 ## 目录
 
 - [项目简介](#项目简介)
@@ -12,6 +14,7 @@
 - [架构设计](#架构设计)
 - [数据库设计](#数据库设计)
 - [安全设计与关键实现](#安全设计与关键实现)
+- [AI 工具使用声明](#ai-工具使用声明)
 - [演示账号](#演示账号)
 - [本地运行](#本地运行)
 - [验收与测试](#验收与测试)
@@ -148,16 +151,39 @@ flowchart LR
 | 重复提交/刷分 | 积分流水 `idempotency_key` 唯一键；点赞记录 `active` 保留历史；签到唯一键；管理员处置对评论加行锁并检查待处理举报；所有关键表单操作有确认提示（JS 增强） |
 
 
+## AI 工具使用声明
+
+开发过程中使用了 DeepSeek Harness（AI 编程助手）辅助需求整理、代码初稿、测试脚本和文档起草。所有代码、数据库脚本、文档和测试结果都由本人核对，并在本机实际运行验证。完整的 AI 协作记录见 [AI_LOG.md](AI_LOG.md)。
+
 ## 本地运行
+
+### 快速开始（命令速查）
+
+以下步骤针对本机实验环境；工具装在别的目录时请替换路径。
+
+1. **检查依赖**：需要 JDK 11、Maven 3.8.8、Tomcat 9、MySQL 8.0。装好后分别运行 `java -version`、`mvn -version`、`mysql --version` 确认能执行；Python 3 只在运行端到端脚本时才需要。
+2. **初始化数据库**：运行 `powershell -ExecutionPolicy Bypass -File scripts\init-db.ps1`（脚本默认使用 root / 123456；也可以按下面第 1 节用 mysql 命令手动导入）。
+3. **构建 WAR**：先设置 `JAVA_HOME`，再运行 `mvn -o clean package -DskipTests`（已经配置好 Maven 环境变量时可直接用 `mvn`）。
+4. **部署并启动**：把 `target/GameShareSystem.war` 复制到 `tomcat-base\webapps\`，用第 3 节的 `catalina.bat run` 启动；访问 <http://127.0.0.1:8080/GameShareSystem/>。
+
+> 注意：本项目按课程技术栈使用 Tomcat 9 部署 WAR，没有配置 tomcat7-maven-plugin，**不能执行 `mvn tomcat7:run`**。下面是每一步的完整命令和说明，可直接复制。
 
 ### 环境
 
-工具目录：
+需要提前安装并确认可用（本机工具位置仅作参考，装在其他目录请改路径）：
 
-- JDK 11
-- Maven 3.8.8
-- Tomcat 9.0.124
-- MySQL 8.0
+- JDK 11（本机 `C:\Users\lenovo\tools\jdk-11.0.33`）
+- Maven 3.8.8（本机 `C:\Users\lenovo\tools\apache-maven-3.8.8`）
+- Tomcat 9（本机 `C:\Users\lenovo\tools\apache-tomcat-9.0.124`）
+- MySQL 8.0（本机 MySQL Server 8.0，默认库 `game_share`，账号 `root / 123456`）
+
+如未安装，请先按官网安装以上版本并配置 `JAVA_HOME`、`PATH`。在 PowerShell 中可以这样检查：
+
+```powershell
+java -version
+mvn -version
+mysql --version
+```
 
 ### 1. 初始化数据库
 
@@ -172,6 +198,8 @@ powershell -ExecutionPolicy Bypass -File scripts\init-db.ps1
 mysql --default-character-set=utf8mb4 -uroot -p -e "source sql/schema.sql"
 mysql --default-character-set=utf8mb4 -uroot -p -e "source sql/seed.sql"
 ```
+
+PowerShell 不支持用 `<` 做输入重定向，所以在 PowerShell 里请使用上面的 `mysql -e "source ..."` 写法（或进入 `cmd` 后再用 `<`）。
 
 ### 2. 构建
 
@@ -254,15 +282,27 @@ python scripts\e2e_test.py
 
 本机实测结果（2026-12-21）：`全部 217 项端到端断言通过。`；验证环境：JDK 11.0.33 + Tomcat 9.0.124 + MySQL 8.0.13，上下文路径 `/GameShareSystem`。最终验收日志保存在 [docs/verification/e2e-test.txt](docs/verification/e2e-test.txt)，构建与单元测试日志见 [docs/verification/build.txt](docs/verification/build.txt)、[docs/verification/unit-tests.txt](docs/verification/unit-tests.txt)。
 
+### 评审反馈核对（2026-12-24）
+
+- **发帖积分每日上限 5 次已实现**：`points_rules` 的 `PUBLISH_POST` 行 `daily_limit=5`；`PointsService.grant(...)` 在发放前用 `countAwardsToday(...)` 判断当日已发次数（达到上限返回 0）；`PostService.createPost(...)` 同在事务内调用。已补充真实 HTTP 实测：新用户前 5 次发帖各 +5，第 6 次仍可发帖但不再加分，积分保持 125，当天 `PUBLISH_POST` 流水为 5 条。记录见 [docs/verification/review-check.txt](docs/verification/review-check.txt)，可复跑脚本为 [scripts/verify_publish_limit.py](scripts/verify_publish_limit.py)。
+- **`moderation_logs` 表并未缺失**：`sql/schema.sql` 中存在 `CREATE TABLE moderation_logs`（`admin_id`、`target_type`、`target_id`、`action`、`detail`、`created_at` 等），由 `ModerationDao` 写入和查询。记录见同一个核对文件。
+- 评审提到的类名 `PointService` 实际为 `PointsService`；架构决策记录 ADR-02 已说明选择原生 JDBC 的原因；[AI_LOG.md](AI_LOG.md) 已在仓库根目录并补充了本次复查记录。
+
 ## 目录结构
 
 ```text
 GameShareSystem/
 ├─ pom.xml                         Maven WAR 工程配置
 ├─ README.md
+├─ AI_LOG.md                       AI 使用记录（开发与复查）
 ├─ docs/
+│  ├─ 提交文件清单.docx             提交文件清单
+│  ├─ 需求/需求规格说明书.docx      简化版需求规格说明书
+│  ├─ 设计/                         架构设计说明书、数据库设计说明书、接口清单
+│  ├─ 测试/                         测试用例集、测试报告、缺陷登记与回归记录
+│  ├─ 部署说明.docx、工程总结报告.docx、答辩提纲.docx、AI使用日志.docx
 │  ├─ database-design.md           完整数据库设计（ER 图 + 字段字典 + 事务/幂等）
-│  └─ verification/                验收日志（最终运行生成）
+│  └─ verification/                验收日志和 review-check.txt
 ├─ sql/
 │  ├─ schema.sql                   20 张表 DDL（重建 game_share）
 │  └─ seed.sql                     演示数据（生成器输出）
@@ -271,6 +311,7 @@ GameShareSystem/
 │  ├─ init-db.ps1                  重建数据库并导入演示数据
 │  ├─ run-unit-tests.ps1           离线执行 JUnit 断言
 │  ├─ smoke_lib.py                 零依赖 HTTP 会话工具
+│  ├─ verify_publish_limit.py     发帖积分每日上限补充验证脚本
 │  └─ e2e_test.py                  217 项端到端验收脚本
 ├─ src/main/java/com/gameshare/
 │  ├─ entity/                      实体与页面 DTO
