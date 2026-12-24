@@ -50,6 +50,7 @@
 - **提示要点**：检查 PUBLISH_POST 每日 5 次上限是否有代码实现、moderation_logs 表是否存在；补充 README 的依赖检查/本地运行步骤、AI 工具使用声明和 ADR 的选择理由；给出可重复运行的验证方法。
 - **产出摘要**：确认 `PointsService.grant(...)` 已有 `daily_limit` 和 `countAwardsToday(...)` 校验（`PUBLISH_POST` 为 5），`PostService.createPost(...)` 在事务中调用；完成 6 次发帖 HTTP 实测（前 5 次各 +5，第 6 次仍可发帖但不加分，余额保持 125）；确认 `sql/schema.sql` 中有 `moderation_logs` 表定义，`ModerationDao` 读写该表；更新 README 和简化文档，新增 `docs/verification/review-check.txt` 与 `scripts/verify_publish_limit.py`。
 - **采纳与修改情况**：采纳。业务代码原本已实现规则，未改业务逻辑，只补充验证证据和文档说明；README 增加依赖检查、快速运行命令和 AI 使用声明；简化文档统一按 `docs/需求`、`docs/设计`、`docs/测试` 组织。
+- **补充（2026-12-24）**：根据“README 不应依赖作者本机路径”的反馈，把 README 的运行章节和 `docs/部署说明.docx` 重写为通用的从零开始步骤：安装 JDK 11、Maven 3.8.8、Tomcat 9、MySQL 8.0，配置环境变量，获取源码，初始化数据库，配置数据库连接和上传目录，构建 WAR，部署启动，访问和排错；不再要求使用作者本机的路径或 `tomcat-base`。
 
 ## 总体说明
 
