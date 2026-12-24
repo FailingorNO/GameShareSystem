@@ -16,7 +16,7 @@
 - [安全设计与关键实现](#安全设计与关键实现)
 - [AI 工具使用声明](#ai-工具使用声明)
 - [演示账号](#演示账号)
-- [本地运行](#本地运行)
+- [从零开始部署运行](#从零开始部署运行)
 - [验收与测试](#验收与测试)
 - [目录结构](#目录结构)
 - [配置项](#配置项)
@@ -68,7 +68,7 @@
 | JDK | 11（Maven `release=11`） |
 | Web 容器 | Apache Tomcat 9.0.124（Servlet 4.0 / JSP 2.3 |
 | 构建工具 | Apache Maven 3.8.8 |
-| 数据库 | MySQL 8.0（本机 8.0.13，InnoDB，`utf8mb4_unicode_ci`） |
+| 数据库 | MySQL 8.0（验收版本 8.0.13，InnoDB，`utf8mb4_unicode_ci`） |
 | 数据访问 | 原生 JDBC + 自研轻量 `Database` / `Jdbc` 模板，无 ORM |
 | 视图层 | JSP + JSTL 1.2（`javax.servlet.jsp.jstl.*`）+ 自定义 EL 函数，JSP 全部位于 `/WEB-INF/views` 下不可直接访问 |
 | 前端 | 原生 HTML5 / CSS3 / JavaScript（无 jQuery、无外部 CDN，离线可运行）；演示配图为项目内 SVG |
@@ -153,103 +153,164 @@ flowchart LR
 
 ## AI 工具使用声明
 
-开发过程中使用了 DeepSeek Harness（AI 编程助手）辅助需求整理、代码初稿、测试脚本和文档起草。所有代码、数据库脚本、文档和测试结果都由本人核对，并在本机实际运行验证。完整的 AI 协作记录见 [AI_LOG.md](AI_LOG.md)。
+开发过程中使用了 DeepSeek Harness（AI 编程助手）辅助需求整理、代码初稿、测试脚本和文档起草。所有代码、数据库脚本、文档和测试结果都由本人核对，并经过实际运行验证。完整的 AI 协作记录见 [AI_LOG.md](AI_LOG.md)。
 
-## 本地运行
+## 从零开始部署运行
 
-### 快速开始（命令速查）
+这一节面向一台还没有安装任何项目环境的电脑（Windows 10/11、Linux 或 macOS）。按下面顺序操作即可，不需要提前准备其他本地配置文件。如果某一项已经装好，可以直接跳到对应步骤。
 
-以下步骤针对本机实验环境；工具装在别的目录时请替换路径。
+### 1. 安装软件并配置环境变量
 
-1. **检查依赖**：需要 JDK 11、Maven 3.8.8、Tomcat 9、MySQL 8.0。装好后分别运行 `java -version`、`mvn -version`、`mysql --version` 确认能执行；Python 3 只在运行端到端脚本时才需要。
-2. **初始化数据库**：运行 `powershell -ExecutionPolicy Bypass -File scripts\init-db.ps1`（脚本默认使用 root / 123456；也可以按下面第 1 节用 mysql 命令手动导入）。
-3. **构建 WAR**：先设置 `JAVA_HOME`，再运行 `mvn -o clean package -DskipTests`（已经配置好 Maven 环境变量时可直接用 `mvn`）。
-4. **部署并启动**：把 `target/GameShareSystem.war` 复制到 `tomcat-base\webapps\`，用第 3 节的 `catalina.bat run` 启动；访问 <http://127.0.0.1:8080/GameShareSystem/>。
+| 软件 | 版本要求 | 说明 |
+| --- | --- | --- |
+| JDK | 11 | 安装 OpenJDK 11 或 Oracle JDK 11，例如 Adoptium Temurin 11。 |
+| Maven | 3.8.8 | 解压 apache-maven-3.8.8 的 zip / tar.gz，把解压后的 `bin` 目录加入 PATH。 |
+| Tomcat | 9.x | 解压 Apache Tomcat 9 的 zip / tar.gz 到纯英文目录。必须用 Tomcat 9，不能用 Tomcat 10/11。 |
+| MySQL | 8.0 | 安装 MySQL Community Server 8.0 和命令行客户端 mysql，启动服务并记住 root 密码。 |
+| Git | 较新版本 | 用于 clone 仓库；也可以直接在 GitHub 页面下载 ZIP。 |
+| Python 3 | 3.8 或以上（可选） | 只有运行端到端测试脚本时才需要，脚本只用标准库。 |
 
-> 注意：本项目按课程技术栈使用 Tomcat 9 部署 WAR，没有配置 tomcat7-maven-plugin，**不能执行 `mvn tomcat7:run`**。下面是每一步的完整命令和说明，可直接复制。
+官方下载页面（任选镜像/安装包）：
+- JDK 11：<https://adoptium.net/temurin/releases/?version=11>
+- Maven 3.8.8：<https://archive.apache.org/dist/maven/maven-3/3.8.8/binaries/>
+- Tomcat 9：<https://tomcat.apache.org/download-90.cgi>
+- MySQL 8.0：<https://dev.mysql.com/downloads/mysql/8.0.html>
+- Git：<https://git-scm.com/downloads>
 
-### 环境
+安装时记下 JDK、Maven、Tomcat 的实际目录。下面的 `D:\dev\...` 和 `$HOME/dev/...` 只是示例，请换成你自己的安装路径。在**当前终端**设置环境变量：
 
-需要提前安装并确认可用（本机工具位置仅作参考，装在其他目录请改路径）：
-
-- JDK 11（本机 `C:\Users\lenovo\tools\jdk-11.0.33`）
-- Maven 3.8.8（本机 `C:\Users\lenovo\tools\apache-maven-3.8.8`）
-- Tomcat 9（本机 `C:\Users\lenovo\tools\apache-tomcat-9.0.124`）
-- MySQL 8.0（本机 MySQL Server 8.0，默认库 `game_share`，账号 `root / 123456`）
-
-如未安装，请先按官网安装以上版本并配置 `JAVA_HOME`、`PATH`。在 PowerShell 中可以这样检查：
+**Windows（PowerShell）：**
 
 ```powershell
+$env:JAVA_HOME = "D:\dev\jdk-11"
+$env:Path = "$env:JAVA_HOME\bin;D:\dev\apache-maven-3.8.8\bin;$env:Path"
+$env:CATALINA_HOME = "D:\dev\apache-tomcat-9.0.124"
+```
+
+**Linux / macOS（bash 或 zsh）：**
+
+```bash
+export JAVA_HOME="$HOME/dev/jdk-11"
+export PATH="$JAVA_HOME/bin:$HOME/dev/apache-maven-3.8.8/bin:$PATH"
+export CATALINA_HOME="$HOME/dev/apache-tomcat-9.0.124"
+```
+
+> 上面的设置只在当前终端有效，后面启动 Tomcat 也要在这个终端里进行。想永久生效，Windows 可在“系统属性 → 环境变量”中设置 `JAVA_HOME` 并编辑 `Path`，Linux/macOS 可写入 `~/.bashrc` 或 `~/.zshrc`。Windows 如果找不到 `mysql` 命令，把 MySQL 的 `bin` 目录（例如 `C:\Program Files\MySQL\MySQL Server 8.0\bin`）也加入 `Path`。
+
+检查是否配置正确（Windows/Linux/macOS 通用）：
+
+```text
 java -version
 mvn -version
 mysql --version
 ```
 
-### 1. 初始化数据库
+应看到 Java 11、Apache Maven 3.8.8、MySQL 8.0 的版本信息。
 
-```powershell
-cd C:\Users\lenovo\IdeaProjects\GameShareSystem
-powershell -ExecutionPolicy Bypass -File scripts\init-db.ps1
+### 2. 获取项目源码
+
+```text
+git clone https://github.com/FailingorNO/javaee-cd-2026-24110741032-lizhangjian.git
+cd javaee-cd-2026-24110741032-lizhangjian
 ```
 
-脚本会重建 `game_share` 并导入演示数据。如果密码不同，可直接执行：
+没有 Git 时，打开 <https://github.com/FailingorNO/javaee-cd-2026-24110741032-lizhangjian>，点 Code → Download ZIP，解压后进入项目目录。后面的命令都在项目根目录执行。
 
-```powershell
-mysql --default-character-set=utf8mb4 -uroot -p -e "source sql/schema.sql"
-mysql --default-character-set=utf8mb4 -uroot -p -e "source sql/seed.sql"
+### 3. 初始化数据库
+
+确保 MySQL 服务已启动。`sql/schema.sql` 会创建 `game_share` 数据库和 20 张表（如果已有同名库会重建，里面的原数据会清空），`sql/seed.sql` 导入演示数据。在项目根目录执行（Windows PowerShell、Linux、macOS 都适用）：
+
+```text
+mysql --default-character-set=utf8mb4 -u root -p -e "source sql/schema.sql"
+mysql --default-character-set=utf8mb4 -u root -p -e "source sql/seed.sql"
 ```
 
-PowerShell 不支持用 `<` 做输入重定向，所以在 PowerShell 里请使用上面的 `mysql -e "source ..."` 写法（或进入 `cmd` 后再用 `<`）。
+按提示输入 MySQL root 密码即可。如果使用 cmd 或 bash，也可以写成 `mysql -u root -p < sql/schema.sql`；PowerShell 不支持 `<`，请使用上面的 `-e "source ..."` 写法。
+项目里的 `scripts/init-db.ps1` 只是 Windows 下的快捷脚本，默认寻找 MySQL 安装路径和 root/123456，不是必须的；如果使用它，可以传参数，例如 `powershell -File scripts\init-db.ps1 -Mysql "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -DbPassword "你的密码"`。
 
-### 2. 构建
+### 4. 配置数据库连接和上传目录
 
-```powershell
-$env:JAVA_HOME = "C:\Users\lenovo\tools\jdk-11.0.33"
-$env:Path = "$env:JAVA_HOME\bin;C:\Users\lenovo\tools\apache-maven-3.8.8\bin;$env:Path"
-mvn -DskipTests clean package
-```
+程序默认读取 `src/main/resources/db.properties`（默认连接 `127.0.0.1:3306/game_share`，用户 `root`，密码 `123456`）。新电脑的 MySQL 密码一般不同，**推荐不改源码，启动前用环境变量覆盖**；环境变量只对同一个终端里启动的 Tomcat 生效。
 
-产物为 `target/GameShareSystem.war`（约 4.6MB）。需要跳过测试是因为本机实验环境可能无法访问 Maven Central 且缓存中没有 Surefire JUnit Platform provider；联网环境可直接 `mvn clean package` / `mvn test`。
-
-离线运行单元测试（不依赖下载）：
+**Windows（PowerShell）：**
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\run-unit-tests.ps1
-```
-
-### 3. 部署到 Tomcat 9
-
-**方式 A：项目内独立 CATALINA_BASE（已配置在 `tomcat-base/`，不动安装目录）**
-
-```powershell
-$tomcatHome = "C:\Users\lenovo\tools\apache-tomcat-9.0.124"
-$base = "C:\Users\lenovo\IdeaProjects\GameShareSystem\tomcat-base"
-# 如果 tomcat-base 不存在：复制 $tomcatHome\conf 到 $base\conf，并创建 logs、temp、webapps、work
-Copy-Item -Force target\GameShareSystem.war "$base\webapps\GameShareSystem.war"
-if (Test-Path "$base\webapps\GameShareSystem") { Remove-Item -Recurse -Force "$base\webapps\GameShareSystem" }
-$env:JAVA_HOME = "C:\Users\lenovo\tools\jdk-11.0.33"
-$env:CATALINA_HOME = $tomcatHome
-$env:CATALINA_BASE = $base
-$env:CATALINA_OPTS = "-Dfile.encoding=UTF-8 -Dgameshare.upload.dir=C:\Users\lenovo\IdeaProjects\GameShareSystem\data\uploads -Duser.timezone=Asia/Shanghai"
-& "$tomcatHome\bin\catalina.bat" run
-```
-
-本项目的 `tomcat-base/conf/server.xml` 已把 HTTP 端口保持为 `8080`、关闭端口调整为 `8006` 以避免与工具目录下其他 Tomcat 实例冲突。项目当前运行实例就是按此方式启动的。
-
-**方式 B：部署到任意 Tomcat 9**
-
-把 `target/GameShareSystem.war` 复制到 `webapps/`，启动 Tomcat，配置好数据库连接与上传目录：
-
-```powershell
-$env:GAMESHARE_UPLOAD_DIR = "D:\gameshare\uploads"
 $env:GAMESHARE_DB_URL = "jdbc:mysql://127.0.0.1:3306/game_share?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai"
 $env:GAMESHARE_DB_USERNAME = "root"
-$env:GAMESHARE_DB_PASSWORD = "your-password"
+$env:GAMESHARE_DB_PASSWORD = "你的MySQL密码"
+$env:GAMESHARE_UPLOAD_DIR = "D:\gameshare\uploads"
+New-Item -ItemType Directory -Force $env:GAMESHARE_UPLOAD_DIR | Out-Null
 ```
 
-**访问地址**：<http://127.0.0.1:8080/GameShareSystem/>
+**Linux / macOS：**
 
-> 上传目录默认是 `${catalina.base}/gameshare-uploads`（未设置 `gameshare.upload.dir` / `GAMESHARE_UPLOAD_DIR` 时）。数据库连接默认读取 `db.properties`，可用 `-Dgameshare.db.url`、环境变量 `GAMESHARE_DB_URL` 等覆盖（优先级：JVM 参数 > 环境变量 > 配置文件）。
+```bash
+export GAMESHARE_DB_URL="jdbc:mysql://127.0.0.1:3306/game_share?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai"
+export GAMESHARE_DB_USERNAME="root"
+export GAMESHARE_DB_PASSWORD="你的MySQL密码"
+export GAMESHARE_UPLOAD_DIR="$HOME/gameshare/uploads"
+mkdir -p "$GAMESHARE_UPLOAD_DIR"
+```
+
+如果 MySQL 不在本机 3306 端口，请修改 URL 里的地址和端口。也可以直接编辑 `db.properties` 的 `jdbc.url`、`jdbc.username`、`jdbc.password`；环境变量或 `-D` JVM 参数的优先级高于配置文件。上传目录要保证启动 Tomcat 的用户有写权限；不设置时默认为 `${catalina.base}/gameshare-uploads`。
+
+### 5. 构建项目
+
+在项目根目录执行（Windows / Linux / macOS 相同）：
+
+```text
+mvn clean package -DskipTests
+```
+
+第一次构建需要联网，Maven 会自动下载依赖。如果依赖已经在本地 Maven 缓存里，可以加 `-o` 离线构建：`mvn -o clean package -DskipTests`；也可以用 `mvn test` 运行单元测试。
+成功后产物为 `target/GameShareSystem.war`。如果提示找不到 `JAVA_HOME`，请回到第 1 步重新设置 JDK 11。
+
+### 6. 部署并启动 Tomcat
+
+先停止正在运行的 Tomcat（如果还没有启动则跳过），把生成的 WAR 复制到 Tomcat 的 `webapps` 目录：
+
+**Windows（PowerShell）：**
+
+```powershell
+Copy-Item target\GameShareSystem.war "$env:CATALINA_HOME\webapps\GameShareSystem.war"
+& "$env:CATALINA_HOME\bin\catalina.bat" run
+```
+
+**Linux / macOS：**
+
+```bash
+cp target/GameShareSystem.war "$CATALINA_HOME/webapps/GameShareSystem.war"
+chmod +x "$CATALINA_HOME"/bin/*.sh
+"$CATALINA_HOME/bin/catalina.sh" run
+```
+
+> 启动前请确认第 4 步的数据库和上传目录环境变量仍在同一个终端里。`run` 会在当前窗口显示启动日志，按 `Ctrl+C` 可停止；也可以改用 `startup.bat` / `startup.sh` 后台启动。
+>
+> 本项目使用 Tomcat 9 部署 WAR，没有配置 `tomcat7-maven-plugin`，**不要执行 `mvn tomcat7:run`**。
+
+### 7. 打开系统
+
+看到日志里出现 `GameShare 启动成功` 或 `Server startup in` 后，用浏览器访问：
+
+<http://localhost:8080/GameShareSystem/>
+
+（如果修改过 `$CATALINA_HOME/conf/server.xml` 的端口，请把 8080 换成新端口。）
+演示账号：管理员 `admin / Admin@123456`，普通用户 `linxiaoyu / User@123456`；更多账号见[演示账号](#演示账号)。
+
+### 8. 验证部署（可选）
+
+- 首页能打开并显示“星游社”和帖子列表，说明部署成功。
+- 复跑端到端测试前先按第 3 步重置演示数据库（脚本会注册测试用户、修改积分和帖子），运行完建议再重置一次。Linux/macOS 执行 `python3 scripts/e2e_test.py`，Windows 执行 `python scripts\e2e_test.py`；默认地址为 `http://127.0.0.1:8080/GameShareSystem`，也可以把地址作为参数传入。
+- 只验证发帖积分每日上限可执行 `python3 scripts/verify_publish_limit.py`（Windows 用 `python`）；结果应为前 5 次发帖各 +5 分，第 6 次不加分。
+- 有网络的电脑可以直接执行 `mvn test` 运行 8 项单元测试。
+
+### 9. 常见问题
+
+- **`java -version`、`mvn -version` 或 `mysql --version` 找不到命令**：检查第 1 步的 `JAVA_HOME`/`Path` 是否设置正确，设置后重新打开终端；Windows 的 mysql 需要把 MySQL `bin` 目录加入 `Path`。
+- **数据库连接失败或 Access denied**：确认 MySQL 服务已启动、第 3 步导入成功、第 4 步密码和用户名正确，并且设置环境变量的终端与启动 Tomcat 的终端是同一个。
+- **8080 端口被占用**：编辑 `$CATALINA_HOME/conf/server.xml`，把 `Connector` 的 `port="8080"` 改成其他空闲端口后重启，并访问新端口。
+- **能打开页面但无法上传图片**：检查 `GAMESHARE_UPLOAD_DIR` 目录存在且 Tomcat 用户有写权限；不要使用 `C:\Program Files` 等需要管理员权限的目录作为上传目录。
+- **不要使用 Tomcat 10 或 11**：本项目是 `javax.*` 的 Servlet 4.0 项目，Tomcat 9 才对应这个命名空间。
 
 ## 验收与测试
 
@@ -275,12 +336,21 @@ $env:GAMESHARE_DB_PASSWORD = "your-password"
 
 运行方式（会注册测试用户并修改数据，**请只对测试数据库或演示库执行**）：
 
+Linux/macOS：
+
+```bash
+# 运行前按“从零开始部署运行”第 3 步重置演示库
+python3 scripts/e2e_test.py
+```
+
+Windows：
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\init-db.ps1
+# 运行前按“从零开始部署运行”第 3 步重置演示库
 python scripts\e2e_test.py
 ```
 
-本机实测结果（2026-12-21）：`全部 217 项端到端断言通过。`；验证环境：JDK 11.0.33 + Tomcat 9.0.124 + MySQL 8.0.13，上下文路径 `/GameShareSystem`。最终验收日志保存在 [docs/verification/e2e-test.txt](docs/verification/e2e-test.txt)，构建与单元测试日志见 [docs/verification/build.txt](docs/verification/build.txt)、[docs/verification/unit-tests.txt](docs/verification/unit-tests.txt)。
+验收实测结果（2026-12-21）：`全部 217 项端到端断言通过。`；验证环境：JDK 11.0.33 + Tomcat 9.0.124 + MySQL 8.0.13，上下文路径 `/GameShareSystem`。最终验收日志保存在 [docs/verification/e2e-test.txt](docs/verification/e2e-test.txt)，构建与单元测试日志见 [docs/verification/build.txt](docs/verification/build.txt)、[docs/verification/unit-tests.txt](docs/verification/unit-tests.txt)。
 
 ### 评审反馈核对（2026-12-24）
 
@@ -330,7 +400,6 @@ GameShareSystem/
 │  └─ index.jsp                    转发到 /home
 ├─ src/test/java/com/gameshare/    JUnit 测试 + 离线 TestMain
 ├─ data/uploads/                   运行后上传的图片（按日期分目录，外部存储）
-├─ tomcat-base/                    本地验收用 CATALINA_BASE（logs/temp/work/webapps/conf）
 └─ target/                         Maven 构建产物（GameShareSystem.war 等）
 ```
 
