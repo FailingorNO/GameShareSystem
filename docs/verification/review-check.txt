@@ -1,0 +1,47 @@
+游戏社区交流系统 评审反馈核对记录
+日期：2026-12-24
+环境：Windows 11 / JDK 11.0.33 / Tomcat 9.0.124 / MySQL 8.0.13
+说明：核对评审意见中提到的两个“文档与代码一致性”问题，以下均为实际代码位置和实测结果。
+
+一、发帖积分每日上限 5 次：已实现，不需要修改业务代码
+
+代码位置：
+- sql/seed.sql:244：points_rules 初始数据 PUBLISH_POST，points=5，daily_limit=5，enabled=1。
+- src/main/java/com/gameshare/service/PointsService.java:45：grant(...)。
+- src/main/java/com/gameshare/service/PointsService.java:58-59：检查 getDailyLimit() 非空且 countAwardsToday(...) >= daily_limit 时返回 0，不写流水。
+- src/main/java/com/gameshare/dao/PointsDao.java:60：countAwardsToday(...) 统计当天同来源且 change_amount > 0 的流水条数。
+- src/main/java/com/gameshare/service/PostService.java:272：createPost(...) 在同一事务中调用 pointsService.grant(c, userId, PointsService.SOURCE_POST, "PUBLISH_POST:" + postId, ...)。
+
+HTTP 实测（2026-12-24，临时测试用户 ptslimit_b9deebf6，真实 Tomcat + MySQL）：
+[PASS] 新用户注册并首次登录：初始积分 100
+[PASS] 第 1 次发帖：奖励 +5，积分 = 105
+[PASS] 第 2 次发帖：奖励 +5，积分 = 110
+[PASS] 第 3 次发帖：奖励 +5，积分 = 115
+[PASS] 第 4 次发帖：奖励 +5，积分 = 120
+[PASS] 第 5 次发帖：奖励 +5，积分 = 125
+[PASS] 第 6 次发帖：仍可发布并进入待审核，但不再奖励，积分 = 125
+
+数据库核对（同一测试用户）：
+users.points = 125；posts 数 = 6；point_ledgers 中 source = 'PUBLISH_POST' 的流水 5 条，合计 +25。
+流水依次为 100(REGISTER_LOGIN), 105, 110, 115, 120, 125，幂等键 PUBLISH_POST:12 至 PUBLISH_POST:16。
+第 6 篇帖子仍正常创建，但未产生第 6 条 PUBLISH_POST 流水。
+测试后已用备份把数据库恢复到测试前状态（8 个用户、11 篇帖子）；本记录和脚本 scripts/verify_publish_limit.py 可复查该行为。
+
+二、moderation_logs 表：存在，文档与 sql/schema.sql 一致，不需要补建或删除说明
+
+- sql/schema.sql:356：CREATE TABLE `moderation_logs`，字段 id、admin_id、target_type、target_id、action、detail、created_at，
+  并有 idx_modlogs_target、idx_modlogs_admin_time 索引和指向 users.id 的外键。
+- src/main/java/com/gameshare/dao/ModerationDao.java:129-131：insertLog(...) 执行 INSERT INTO moderation_logs (admin_id, target_type, target_id, action, detail)。
+- src/main/java/com/gameshare/dao/ModerationDao.java:152：审核日志查询读取 moderation_logs 并关联 users 取管理员昵称。
+- 查询 information_schema.tables（table_schema='game_share' AND table_name='moderation_logs'）= 1；
+  SELECT COUNT(*) FROM game_share.moderation_logs = 13（测试前本地库状态；重置演示库后的种子数据为 9 条）。
+
+三、对应修改
+- docs/需求/需求规格说明书.docx：补充“实现核对（2026-12-24）”说明。
+- docs/设计/数据库设计说明书.docx：补充 moderation_logs 建表核对说明。
+- docs/设计/架构设计说明书.docx：ADR-02 补充选择原生 JDBC 的取舍理由（避免 ORM 学习/依赖成本，代价是手写 SQL 和事务）。
+- README.md：增加依赖检查、快速运行步骤及评审反馈核对；补充 AI 工具使用声明。
+- AI_LOG.md：已存在于仓库根目录，补充 2026-12-24 的复查记录。
+- 文档与 README 中的“历史实测 217 项”是 2026-12-21 的既有回归结果；本次额外完成的发帖上限实测共 7 个 [PASS]，不计入原 217 项。
+
+附：旧详细需求规格说明书及其 PDF 仅留在本地，未修改、未上传到课程仓库；本次上传的是简化版 Word 文档。
